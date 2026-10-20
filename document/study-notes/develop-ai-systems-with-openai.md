@@ -502,7 +502,7 @@ Send several messages in one `messages` list, as in 2.2. The model reads them al
 
 **B. Many independent requests at once**
 
-- **Concurrent calls**: run many requests in parallel. Responses are immediate, and you must respect rate limits.
+- **Concurrent calls**: run many requests in parallel. Each result returns as soon as its request finishes, and you must respect rate limits.
 - **Batch API**: upload a file of requests and get results within 24 hours. It costs about 50% less and has separate rate limits. It suits large, non-urgent jobs.
 
 Docs: [Batch API guide](https://platform.openai.com/docs/guides/batch) · [Batch API reference](https://platform.openai.com/docs/api-reference/batch)
