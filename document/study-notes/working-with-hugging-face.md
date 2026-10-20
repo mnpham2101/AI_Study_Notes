@@ -470,10 +470,8 @@ from pypdf import PdfReader
 
 reader = PdfReader("US-Employee_Policy.pdf")
 
-# Extract text from all pages
-document_text = ""
-for page in reader.pages:
-    document_text += page.extract_text()
+# Extract text from all pages (a page without text gives None)
+document_text = "".join(page.extract_text() or "" for page in reader.pages)
 
 print(document_text[:60])
 # Welcome to the US Employee Policy document...
