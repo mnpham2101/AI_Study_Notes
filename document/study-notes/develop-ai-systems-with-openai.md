@@ -471,12 +471,11 @@ print(ask("Give me an example."))  # model sees the earlier turn
 - Both are inefficient in the same way. Each call resends the whole history, so input tokens and cost grow with every turn.
 - To control this, trim old turns or summarize them (see 2.5).
 
-Inspect the response metadata:
+Check why the reply ended (token counts are covered in 2.5):
 
 ```python
 choice = response.choices[0]
 print(choice.finish_reason)             # "stop"
-print(response.usage.total_tokens)      # prompt + completion tokens
 ```
 
 Stream the reply as it is generated:
