@@ -508,7 +508,7 @@ The distances above are illustrative. Your numbers will differ.
 Tips:
 
 - Use the **same model** for documents and query. Vectors from different models cannot be compared.
-- Embed the query as plain text or in the same format as the documents. A format that matches the documents usually works better.
+- Format the query like the documents when you can (for example `Headline: ...`). A plain-text query works, but a matching format usually ranks better.
 - This loop is fine for small lists. For thousands of documents, use NumPy to compute all distances at once, or a vector database.
 - OpenAI embeddings are normalized to length 1, so ranking by cosine distance gives the same order as ranking by dot product or Euclidean distance.
 
