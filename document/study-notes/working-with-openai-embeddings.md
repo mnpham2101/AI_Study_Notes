@@ -152,9 +152,8 @@ print(len(embedding))   # 1536
 
 Notes:
 
-- `response_dict['usage']['total_tokens']` is a dictionary inside a dictionary. Use key, then key.
-- The vector is **not** under `usage`. It is under `data`, which is a **list**. Use `['data'][0]['embedding']`.
-- `['usage'][0]['embedding']` fails, because `usage` is a dictionary with no key `0` and no `embedding`.
+- `usage` is a dictionary, so chain keys: `['usage']['total_tokens']`.
+- The vector is under `data`, which is a **list**, so index it first: `['data'][0]['embedding']`. It is not under `usage`.
 - Without converting, use attribute access: `response.usage.total_tokens` and `response.data[0].embedding`.
 
 ### 1.6 Embedding several texts
