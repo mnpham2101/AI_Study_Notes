@@ -439,9 +439,8 @@ print(conv.create_completion("How do I reset my password?"))
 
 This reuses the same class and method from (a) and (b). The only change is that you call `create_completion()` more than once on the **same** `conv` object.
 
-- `conv` is an instance of `Conversation`. It keeps its own `history`.
-- Each call to `create_completion()` appends the user prompt and the model's reply to that history, as in the loop above.
-- The next call then sends the whole history to `create_chat_completion()`, so the model sees the earlier turns. That is why a follow-up like "Summarize that" works.
+- `conv` is an instance of `Conversation` and keeps its own `history`.
+- Each call appends the user prompt and the reply, then sends the whole history, so the model sees the earlier turns, as in the loop above.
 
 ```python
 conv = Conversation(llm, system_prompt="You are a data science tutor who gives short, simple explanations.")
