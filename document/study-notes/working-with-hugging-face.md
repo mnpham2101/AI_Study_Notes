@@ -238,7 +238,7 @@ for result in results:
 # What if AI could be really smarter than us?
 ```
 
-### 3.2 Extractive text summarization
+### 3.2 Text summarization
 
 **Key concepts**
 
