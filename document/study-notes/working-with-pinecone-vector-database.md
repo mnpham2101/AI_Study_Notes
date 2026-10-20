@@ -70,7 +70,7 @@ An index runs on one of two architectures. You choose it with the `spec` argumen
 | Billing | Pay for storage and for read/write operations used. | Pay for the pods running, whether used or not. |
 | Setup | `ServerlessSpec(cloud, region)` | `PodSpec(environment, pod_type, pods, replicas)` |
 | Namespaces | Supported | Supported |
-| Consistency | Eventually consistent: a write may take a moment to show in query and fetch. | Also eventually consistent, usually faster to show. |
+| Consistency | Eventually consistent: a write may take a moment to show in query and fetch. | Also eventually consistent. |
 | Free plan | Available | Not available |
 | Status | **Recommended default.** Gets new features first. | Older option. Use only if you need fixed, predictable capacity. |
 
