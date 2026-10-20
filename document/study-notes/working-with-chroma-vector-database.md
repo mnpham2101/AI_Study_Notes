@@ -611,7 +611,7 @@ results = client.query_points(
 |---|---|---|
 | Embeddings | Can embed text for you through an embedding function | You pass vectors. Optional FastEmbed add-on can embed locally. |
 | Vector size | Set by the embedding function | Must be given when the collection is created |
-| Add items | `add()` (rejects existing ids), `upsert()` | `upsert()` (add or overwrite) |
+| Add items | `add()` (ignores existing ids), `upsert()` | `upsert()` (add or overwrite) |
 | Query input | Text or vectors | Vectors (or text with FastEmbed) |
 | Filter syntax | Dictionaries: `{"category": "audio"}`, `$and`, `$or` | Objects: `Filter`, `FieldCondition`, `MatchValue` (`must`, `should`, `must_not`) |
 | Filter speed | Fine for small data | Payload indexes make filtering fast on large data |
