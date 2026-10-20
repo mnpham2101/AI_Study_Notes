@@ -111,8 +111,6 @@ Caveats:
 
 ---
 
----
-
 ## 1. Working with Chroma
 
 **Key concepts**
@@ -129,12 +127,12 @@ The steps in this section:
 1. Install Chroma.
 2. Connect to the database.
 3. Create a collection.
-4. Add data.
-5. Update and delete.
-6. Query.
-7. Filter with metadata.
-8. Inspect and retrieve.
-9. Persist and manage collections.
+4. Persist, manage, and delete collections.
+5. Inspect and retrieve.
+6. Add data.
+7. Update and delete.
+8. Query.
+9. Filter with metadata.
 
 ### 1.1 Installing Chroma
 
@@ -249,14 +247,90 @@ Notes:
 - Older versions of Chroma set the metric with `metadata={"hnsw:space": "cosine"}`; check the docs for your version.
 - Cosine distance is `1 - cosine similarity`: smaller means closer, as in the OpenAI embeddings notes.
 
-### 1.4 Adding data
+### 1.4 Persisting and managing collections
+
+**Key concepts**
+
+- With `PersistentClient`, data is saved to disk automatically. Open the same `path` later to read it again.
+- Manage collections with the client.
+- Collection-level calls come first in this guide. The data examples in 1.5 to 1.9 use the `products` collection from 1.3, so run `delete_collection()` **last**, when you are finished.
+
+```python
+# Later, in a new program
+client = chromadb.PersistentClient(path="./chroma_db")
+
+# List the collections (names are in the result)
+print(client.list_collections())
+
+# Open an existing collection. Give the same embedding function.
+collection = client.get_collection(name="products", embedding_function=openai_ef)
+print(collection.count())
+
+# Delete a whole collection
+client.delete_collection(name="products")
+```
+
+Tips:
+
+- The embedding function is **not saved** with the data. Pass the same function and model again when you open the collection. A different model gives vectors that cannot be compared.
+- To start fresh in a script, call `delete_collection()` first or use a new folder.
+
+### 1.5 Inspecting and retrieving
+
+**Key concepts**
+
+- The examples assume the five products from 1.6 are already in the collection. On an empty collection `count()` is 0 and `get()` returns empty lists.
+- `get()` reads items **without** similarity search: by id, by filter, or all items.
+- `count()` returns the number of items.
+- `peek()` shows the first few items.
+- Unlike `query()`, `get()` returns flat lists, not lists of lists.
+
+```python
+print(collection.count())            # number of stored items
+
+print(collection.peek(2))            # first 2 items
+
+# Get by id
+item = collection.get(ids=["p3"], include=["documents", "metadatas"])
+print(item["documents"][0])          # flat list: index 0 is the item
+
+# Get by metadata filter
+cheap = collection.get(where={"price": {"$lt": 100}})
+print(cheap["ids"])                  # ['p4', 'p5'] for the five products from 1.6
+
+# Include the stored vector
+with_vector = collection.get(ids=["p1"], include=["embeddings"])
+print(len(with_vector["embeddings"][0]))   # 1536
+```
+
+**`get()` vs `query()`**
+
+(`query()` is covered in 1.8; it is shown here for comparison.)
+
+`query()` answers "which items are *closest in meaning* to this text?". `get()` answers "give me the items that match these ids or conditions". `get()` never compares vectors.
+
+The same filter behaves differently in each call:
+
+```python
+# get(): ALL items under 100, in no ranked order, no distances
+collection.get(where={"price": {"$lt": 100}})
+
+# query(): the 2 items under 100 that are closest to the text, ranked, with distances
+collection.query(
+    query_texts=["small audio device"],
+    n_results=2,
+    where={"price": {"$lt": 100}},
+)
+```
+
+### 1.6 Adding data
 
 **Key concepts**
 
 - `collection.add()` stores items.
 - It takes parallel lists: `ids`, `documents`, and optionally `metadatas`. Item `i` is described by element `i` of each list.
 - With an embedding function, Chroma creates the embeddings for you.
-- Ids must be **unique strings**. Adding an id that already exists does not replace it. Use `upsert()` for that (see 1.5).
+- Ids must be **unique strings**. Adding an id that already exists does not replace it. Use `upsert()` for that (see 1.7).
 
 Docs: [Chroma – Add data](https://docs.trychroma.com/docs/collections/add-data)
 
@@ -306,7 +380,7 @@ Tips:
 - Add in batches for large data. Do not add one item per call.
 - Every vector in a collection must have the same length.
 
-### 1.5 Updating and deleting
+### 1.7 Updating and deleting
 
 **Key concepts**
 
@@ -339,7 +413,7 @@ collection.upsert(
 collection.delete(ids=["p7"])
 
 # Delete by filter: removes every matching item
-# (commented out so the products from 1.4 stay for the next examples)
+# (commented out so the products from 1.6 stay for the next examples)
 # collection.delete(where={"in_stock": False})
 ```
 
@@ -362,7 +436,7 @@ collection.add(ids=["p1"], documents=["New text"])      # ignored: p1 still has 
 collection.upsert(ids=["p1"], documents=["New text"])   # p1 now has "New text" (re-embedded)
 ```
 
-### 1.6 Querying
+### 1.8 Querying
 
 **Key concepts**
 
@@ -430,7 +504,7 @@ Comparing with the OpenAI notes:
 - `find_n_closest()` returned `{"distance", "index"}` and you mapped the index back to the item. Here the result already contains the id, text, and metadata.
 - Several queries in one call, such as `query_texts=["laptop", "speaker"]`, return one inner list per query.
 
-### 1.7 Filtering with metadata
+### 1.9 Filtering with metadata
 
 **Key concepts**
 
@@ -480,78 +554,6 @@ Notes:
 - Only items that match the filter are considered. You still get up to `n_results` of them.
 - A key that does not exist in an item's metadata does not match.
 - Use exactly the same value types you stored. `"899"` (string) does not match `899` (integer).
-
-### 1.8 Inspecting and retrieving
-
-**Key concepts**
-
-- `get()` reads items **without** similarity search: by id, by filter, or all items.
-- `count()` returns the number of items.
-- `peek()` shows the first few items.
-- Unlike `query()`, `get()` returns flat lists, not lists of lists.
-
-```python
-print(collection.count())            # number of stored items
-
-print(collection.peek(2))            # first 2 items
-
-# Get by id
-item = collection.get(ids=["p3"], include=["documents", "metadatas"])
-print(item["documents"][0])          # flat list: index 0 is the item
-
-# Get by metadata filter
-cheap = collection.get(where={"price": {"$lt": 100}})
-print(cheap["ids"])                  # ['p4', 'p5'] for the five products from 1.4
-
-# Include the stored vector
-with_vector = collection.get(ids=["p1"], include=["embeddings"])
-print(len(with_vector["embeddings"][0]))   # 1536
-```
-
-**`get()` vs `query()`**
-
-`query()` answers "which items are *closest in meaning* to this text?". `get()` answers "give me the items that match these ids or conditions". `get()` never compares vectors.
-
-The same filter behaves differently in each call:
-
-```python
-# get(): ALL items under 100, in no ranked order, no distances
-collection.get(where={"price": {"$lt": 100}})
-
-# query(): the 2 items under 100 that are closest to the text, ranked, with distances
-collection.query(
-    query_texts=["small audio device"],
-    n_results=2,
-    where={"price": {"$lt": 100}},
-)
-```
-
-### 1.9 Persisting and managing collections
-
-**Key concepts**
-
-- With `PersistentClient`, data is saved to disk automatically. Open the same `path` later to read it again.
-- Manage collections with the client.
-
-```python
-# Later, in a new program
-client = chromadb.PersistentClient(path="./chroma_db")
-
-# List the collections (names are in the result)
-print(client.list_collections())
-
-# Open an existing collection. Give the same embedding function.
-collection = client.get_collection(name="products", embedding_function=openai_ef)
-print(collection.count())
-
-# Delete a whole collection
-client.delete_collection(name="products")
-```
-
-Tips:
-
-- The embedding function is **not saved** with the data. Pass the same function and model again when you open the collection. A different model gives vectors that cannot be compared.
-- To start fresh in a script, call `delete_collection()` first or use a new folder.
 
 ---
 
