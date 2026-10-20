@@ -24,6 +24,14 @@ References:
 
 ## 1. Concepts and Features
 
+The steps in this section:
+
+1. Install the libraries.
+2. Explore the Hub, models, and model cards.
+3. Load datasets.
+4. Use the Transformers library, pipelines, and Auto classes.
+5. Run inference locally or with providers.
+
 ### 1.1 Installing the libraries
 
 ```bash
@@ -116,6 +124,11 @@ $env:HF_TOKEN = "hf_..."
 ---
 
 ## 2. Datasets and a First Pipeline
+
+The steps in this section:
+
+1. Download a dataset.
+2. Run a pipeline.
 
 ### 2.1 Download a dataset
 
