@@ -57,6 +57,12 @@ Course note: the structure and several examples in this guide follow the "Workin
 
 Docs: [llama-cpp-python – installation](https://llama-cpp-python.readthedocs.io/en/latest/#installation)
 
+The steps in this section:
+
+1. Check the requirements.
+2. Install the library.
+3. Download the model.
+
 ### 1.1 Requirements
 
 - Python 3.8 or newer.
@@ -115,6 +121,12 @@ Notes:
 
 Docs: [llama-cpp-python – high-level API](https://llama-cpp-python.readthedocs.io/en/latest/api-reference/)
 
+The steps in this section:
+
+1. Load the model.
+2. Send a basic prompt.
+3. Unpack the output.
+
 ### 2.1 Load the model
 
 ```python
@@ -161,6 +173,13 @@ print(output["usage"])  # prompt_tokens, completion_tokens, total_tokens
 ---
 
 ## 3. Use Cases
+
+The steps in this section:
+
+1. Tune the parameters.
+2. Use zero-shot, one-shot, and multi-shot prompts.
+3. Get JSON structured responses.
+4. Build a conversation.
 
 ### 3.1 Tuning parameters
 
