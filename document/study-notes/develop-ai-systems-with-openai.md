@@ -676,7 +676,7 @@ Tips:
 
 - `tool_choice` controls how the model picks a tool.
 - `"auto"` (default): the model decides whether to call a tool, and which one.
-- `{"type": "function", ...}`: forces one specific function.
+- `{"type": "function", "function": {"name": "<name>"}}`: forces one specific function.
 - `"none"` never calls a tool. `"required"` must call at least one.
 
 Docs: [Chat Completions – tool_choice](https://platform.openai.com/docs/api-reference/chat/create#chat-create-tool_choice)
