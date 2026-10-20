@@ -35,6 +35,11 @@ from openai import OpenAI
 client = OpenAI()  # reads OPENAI_API_KEY from the environment
 ```
 
+The steps in this section:
+
+1. Install the SDK.
+2. Set up authentication and API keys.
+
 ### 1.1 Installing the SDK
 
 ```bash
@@ -94,6 +99,16 @@ client = OpenAI(
 - **Token**: the unit of text the model reads and writes. Usage and cost are measured in tokens.
 
 Docs: [Chat Completions API](https://platform.openai.com/docs/api-reference/chat/create) · [Text generation guide](https://platform.openai.com/docs/guides/text)
+
+The steps in this section:
+
+1. Send a simple user prompt.
+2. Specify roles.
+3. Request structured (JSON) responses.
+4. Handle errors.
+5. Limit token usage.
+6. Continue a conversation.
+7. Send batch messages.
 
 ### 2.1 Simple user prompt
 
