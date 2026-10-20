@@ -582,7 +582,6 @@ Both store vectors with metadata and return the nearest ones. Chroma is a librar
 | Distance metric | `l2`, `ip`, `cosine` | `cosine`, `euclidean`, `dotproduct` |
 | Scaling | One machine or small server | Automatic (serverless) to very large data |
 | Operations | You back up, upgrade, and monitor | Pinecone handles it |
-| Multi-tenancy | Collection per tenant | Namespace per tenant |
 | Works offline | Yes | No |
 | Learning curve | Low | Low to medium (accounts, index specs, eventual consistency) |
 
