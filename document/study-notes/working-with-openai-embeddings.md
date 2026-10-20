@@ -2,7 +2,7 @@
 
 ## Introduction
 
-An **embedding vector** is a list of numbers that represents a piece of text. This guide uses the OpenAI API to create embeddings and then uses them for visualization, search, recommendation, and classification. The embeddings are stored in a vector database in [working-with-chroma-vector-database.md](working-with-chroma-vector-database.md) and [working-with-pinecone-vector-database.md](working-with-pinecone-vector-database.md).
+An **embedding vector** is a list of numbers that represents a piece of text. This guide uses the OpenAI API to create embeddings and then uses them for visualization, search, recommendation, and classification. To store embeddings in a vector database, see [working-with-chroma-vector-database.md](working-with-chroma-vector-database.md) and [working-with-pinecone-vector-database.md](working-with-pinecone-vector-database.md).
 
 It covers:
 
