@@ -361,7 +361,7 @@ print(classifier("Where is Seattle located?, Seattle is located in Washington st
 Notes:
 
 - The model sees the pair of texts. Its label says whether the sentence answers the question.
-- For this cross-encoder, a higher score means the sentence answers the question. The sample output shows `LABEL_0` with `0.997`, so check the model card for the meaning of the label before relying on it.
+- This cross-encoder has a single output, so the label is always `LABEL_0` and carries no meaning. Read the `score`: a higher score means the sentence answers the question (`0.997` above). Confirm on the model card.
 - A pair can also be passed as a dict: `classifier({"text": question, "text_pair": sentence})`.
 
 #### 3.3.3 Dynamic category assignment (zero-shot classification)
