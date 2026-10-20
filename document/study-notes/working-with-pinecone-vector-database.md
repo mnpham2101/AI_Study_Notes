@@ -572,7 +572,7 @@ Both store vectors with metadata and return the nearest ones. Chroma is a librar
 | Embeddings | Embeds text for you through an embedding function | You send vectors (or use an index with a hosted model) |
 | Original text | Stored in `documents` | Store it in `metadata` yourself |
 | Partitioning | Separate collections | Namespaces inside one index |
-| Add data | `add()` rejects existing ids; `upsert()` | `upsert()` only (add or overwrite) |
+| Add data | `add()` ignores existing ids; `upsert()` | `upsert()` only (add or overwrite) |
 | Partial update | `update()` (text, metadata) with re-embedding | `update()` (values, metadata fields), no re-embedding |
 | Query input | Text or vectors, several queries per call | One vector (or id) per call |
 | Result shape | Dict of lists of lists | Object with a flat `matches` list |
