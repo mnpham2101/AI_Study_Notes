@@ -2,30 +2,13 @@
 
 ## Introduction
 
-An **embedding vector** is a list of numbers that represents a piece of text. An embedding model converts text into vectors so that words and sentences with similar meaning and context end up close together in vector space.
+An **embedding vector** is a list of numbers that represents a piece of text. This guide uses the OpenAI API to create embeddings and then uses them for visualization, search, recommendation, and classification. The embeddings are stored in a vector database in [working-with-chroma-vector-database.md](working-with-chroma-vector-database.md) and [working-with-pinecone-vector-database.md](working-with-pinecone-vector-database.md).
 
-- "king" and "queen" sit near each other. "king" and "banana" sit far apart.
-- Closeness is measured with a distance or similarity score, for example cosine similarity.
-- The model captures meaning, not exact spelling. "cheap flights" and "low-cost airfare" get nearby vectors.
+It covers:
 
-Dimensions:
-
-- Diagrams usually show embeddings as points in 2D or 3D, because we can only draw that many axes.
-- Real embeddings have many more dimensions. OpenAI's `text-embedding-3-small` returns **1536** numbers per text. `text-embedding-3-large` returns **3072**.
-
-Use cases:
-
-- **Search engines**: match a query to documents by meaning, not only by keywords.
-- **Recommendation systems**: suggest items whose vectors are close to items the user liked.
-- **Text sentiment**: use embeddings as input features to classify positive or negative text.
-- **Categorizing products**: group or label products by the similarity of their descriptions.
-
-This guide uses the OpenAI API. It covers:
-
-- Installation.
-- Creating a single embedding.
-- Visualizing many embeddings with t-SNE.
-- Plotting the result with Matplotlib `plt.scatter()`.
+- What an embedding vector is, its dimensions, and its use cases.
+- Installing, connecting, creating embeddings, and reading the response.
+- Visualizing many embeddings with t-SNE and Matplotlib `plt.scatter()`.
 - Semantic search: finding the texts closest in meaning to a query.
 - Recommendation systems: suggesting items based on a user's history.
 - Classification: assigning labels by comparing items with class embeddings.
@@ -39,18 +22,54 @@ References:
 
 ---
 
-## 1. Creating Single Embeddings
+### What an embedding vector is
+
+An embedding model converts text into vectors so that words and sentences with similar meaning and context end up close together in vector space.
+
+- "king" and "queen" sit near each other. "king" and "banana" sit far apart.
+- Closeness is measured with a distance or similarity score, for example cosine similarity.
+- The model captures meaning, not exact spelling. "cheap flights" and "low-cost airfare" get nearby vectors.
+
+---
+
+### Dimensions
+
+- Diagrams usually show embeddings as points in 2D or 3D, because we can only draw that many axes.
+- Real embeddings have many more dimensions. OpenAI's `text-embedding-3-small` returns **1536** numbers per text. `text-embedding-3-large` returns **3072**.
+
+---
+
+### Use cases
+
+- **Search engines**: match a query to documents by meaning, not only by keywords.
+- **Recommendation systems**: suggest items whose vectors are close to items the user liked.
+- **Text sentiment**: use embeddings as input features to classify positive or negative text.
+- **Categorizing products**: group or label products by the similarity of their descriptions.
+
+---
+
+## 1. Working with OpenAI Embeddings
 
 **Key concepts**
 
+- **Client**: the `OpenAI()` object that connects to the API.
 - `client.embeddings.create()` sends text and returns its embedding.
 - `model` selects the embedding model, for example `text-embedding-3-small`.
-- `input` is the text to embed. Here it is one string.
-- The response holds the vector, the token usage, and metadata.
+- `input` is the text to embed: one string, or a list of strings.
+- The response holds the vectors, the token usage, and metadata.
 
 Docs: [API reference – Create embeddings](https://platform.openai.com/docs/api-reference/embeddings/create)
 
-### 1.1 Installation
+The steps in this section:
+
+1. Install the packages.
+2. Connect to the API.
+3. Create an embedding.
+4. Inspect the response.
+5. Access nested keys.
+6. Embed several texts.
+
+### 1.1 Installing the packages
 
 Install the packages used in this guide:
 
@@ -76,6 +95,8 @@ export OPENAI_API_KEY="sk-..."
 $env:OPENAI_API_KEY = "sk-..."
 ```
 
+### 1.2 Connecting to the API
+
 Create the client. It reads `OPENAI_API_KEY` from the environment.
 
 ```python
@@ -84,7 +105,7 @@ from openai import OpenAI
 client = OpenAI()
 ```
 
-### 1.2 Embed one string
+### 1.3 Creating an embedding
 
 ```python
 response = client.embeddings.create(
@@ -93,7 +114,7 @@ response = client.embeddings.create(
 )
 ```
 
-### 1.3 Return values
+### 1.4 Inspecting the response
 
 The SDK returns a response object. Convert it to a plain dictionary with `model_dump()`.
 
@@ -114,7 +135,7 @@ print(response_dict)
 | `model` | The model that produced the embedding. |
 | `usage` | Token counts, used for billing. Contains `prompt_tokens` and `total_tokens`. |
 
-### 1.4 Accessing nested keys
+### 1.5 Accessing nested keys
 
 The response is a dictionary with **nested** keys. Chain the keys, one pair of brackets per level.
 
@@ -135,7 +156,10 @@ Notes:
 - The vector is **not** under `usage`. It is under `data`, which is a **list**. Use `['data'][0]['embedding']`.
 - `['usage'][0]['embedding']` fails, because `usage` is a dictionary with no key `0` and no `embedding`.
 - Without converting, use attribute access: `response.usage.total_tokens` and `response.data[0].embedding`.
-- To embed several strings in one call, pass a list to `input`. Then `data` has one item per string.
+
+### 1.6 Embedding several texts
+
+To embed several strings in one call, pass a list to `input`. Then `data` has one item per string, in the same order as the input.
 
 ```python
 texts = ["I love this phone", "Great battery life", "The soup was cold"]
@@ -147,7 +171,7 @@ print(len(embeddings))  # 3
 
 ---
 
-## 2. Reducing Embedding Dimensions and Plotting
+## 2. Visualizing Embeddings: Reducing Dimensions and Plotting
 
 An embedding has too many dimensions to draw. This section has two parts:
 
@@ -175,7 +199,7 @@ The steps:
 
 #### 2.1.1 Sample input data
 
-The input is the dictionary returned by `model_dump()` (see section 1.3), plus a category for each text. Send several texts in one call, so `data` holds one item per text.
+The input is the dictionary returned by `model_dump()` (see section 1.4), plus a category for each text. Send several texts in one call, so `data` holds one item per text.
 
 ```python
 # --- Step 1: sample input data ---------------------------------------
@@ -227,7 +251,7 @@ print(categories)  # ['electronics', 'electronics', 'electronics', 'clothing', .
 
 #### 2.1.3 Extract the embeddings
 
-Read each vector from `data`, then `embedding`. Use the nested-key access from section 1.4.
+Read each vector from `data`, then `embedding`. Use the nested-key access from section 1.5.
 
 ```python
 # --- Step 3: extract the embeddings ----------------------------------
@@ -804,8 +828,9 @@ class_descriptions = [topic["description"] for topic in topics]   # embed the de
 | Task | How |
 |---|---|
 | Install | `pip install openai scikit-learn matplotlib numpy scipy` |
-| Create client | `client = OpenAI()` |
+| Connect | `client = OpenAI()` (reads `OPENAI_API_KEY`) |
 | Embed text | `client.embeddings.create(model="text-embedding-3-small", input=text)` |
+| Embed several texts | `client.embeddings.create(model=..., input=[text1, text2, ...])` |
 | Convert response | `response_dict = response.model_dump()` |
 | Token usage | `response_dict['usage']['total_tokens']` |
 | Get the vector | `response_dict['data'][0]['embedding']` |
