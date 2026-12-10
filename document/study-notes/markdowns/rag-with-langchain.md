@@ -34,16 +34,21 @@ References:
 
 ---
 
-## 1. Prerequisites
+## Working with LangChain to build RAG
 
 ![RAG with LangChain — full pipeline: setup phase builds the vector store once; query phase runs the LCEL chain for every question](../assets/rag-langchain-overview.svg)
 
 The steps in this section:
 
-1. Install the packages.
-2. Connect to a model and an embedding model.
+1. Set up prerequisites.
+2. Load documents.
+3. Split documents into chunks.
+4. Embed and store chunks.
+5. Build the LCEL retrieval chain.
 
-### 1.1 Installing the packages
+### 1.1 Prerequisites
+
+**1.1.1 Installing the packages**
 
 See [section 1.1 in working-with-langchain.md](working-with-langchain.md#11-installing-the-packages) for the base LangChain packages. This guide also needs:
 
@@ -57,7 +62,7 @@ pip install langchain-community langchain-chroma pypdf
 | `langchain-chroma` | The `Chroma` vector store wrapper |
 | `pypdf` | PDF parsing, used by `PyPDFLoader` |
 
-### 1.2 Connecting to LangChain
+**1.1.2 Connecting to LangChain**
 
 See [section 1.2 in working-with-langchain.md](working-with-langchain.md#12-connecting-to-langchain) to create a `ChatOpenAI` model object. This guide uses `ChatOpenAI` as the LLM and `OpenAIEmbeddings` for embedding.
 
@@ -85,7 +90,7 @@ embedding_model = OpenAIEmbeddings(
 
 ---
 
-## 2. Load documents
+### 1.2 Load documents
 
 ![Document loaders: CSV, PDF, and HTML files are passed to a loader; each returns a list of Document objects with page_content and metadata](../assets/rag-langchain-document-loader.svg)
 
@@ -147,7 +152,7 @@ print(documents[0].metadata)
 
 ---
 
-## 3. Split documents into chunks
+### 1.3 Split documents into chunks
 
 ![Text splitting: a long Document is split into smaller chunks by RecursiveCharacterTextSplitter; each chunk overlaps the previous by chunk_overlap characters](../assets/rag-langchain-text-splitter.svg)
 
@@ -191,7 +196,7 @@ Tip: set `chunk_size` to roughly one-third of the model's context window, and `c
 
 ---
 
-## 4. Embed and store chunks
+### 1.4 Embed and store chunks
 
 ![Embedding and storage: document chunks are converted to vectors by OpenAIEmbeddings and stored in Chroma; a retriever wraps the store to serve similarity queries](../assets/rag-langchain-embedding-storage.svg)
 
@@ -242,7 +247,7 @@ What `as_retriever()` returns: an object that, given a plain string question, em
 
 ---
 
-## 5. Build the LCEL retrieval chain
+### 1.5 Build the LCEL retrieval chain
 
 ![LCEL retrieval chain: a question enters the chain; the retriever fetches context while RunnablePassthrough carries the question; both feed ChatPromptTemplate, then ChatOpenAI, then StrOutputParser returns the answer](../assets/rag-langchain-lcel-chain.svg)
 
