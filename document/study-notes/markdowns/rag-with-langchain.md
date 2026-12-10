@@ -131,6 +131,55 @@ Common sparse methods:
 
 ---
 
+## RAG evaluation strategy
+
+RAG evaluation checks two distinct things: whether the retrieved chunks were relevant, and whether the generated answer is accurate and grounded in those chunks. A system can fail at either stage, so both need to be measured.
+
+### What to evaluate
+
+| Dimension | Question it answers |
+|---|---|
+| **Output accuracy** | Is the generated answer correct? |
+| **Faithfulness** | Does the answer stay within what the retrieved context actually says? |
+| **Context precision** | Are the retrieved chunks relevant to the question? |
+
+### Output accuracy — string evaluation
+
+- Compares the model's answer against a reference answer.
+- An LLM-as-judge approach: a grading prompt sends the question, the reference answer, and the predicted answer to a model (e.g. `gpt-4o-mini`) and asks it to return `CORRECT` or `INCORRECT`.
+- Available via `LangChainStringEvaluator` with the `"qa"` evaluator type in LangSmith.
+- Good for quick pass/fail checks when you have a labelled test set.
+
+### Faithfulness (Ragas)
+
+- Measures whether every claim in the generated answer can be inferred from the retrieved context.
+- Score = (claims supported by context) ÷ (total claims), normalized to [0, 1].
+- A score of 1.0 means nothing was hallucinated beyond the provided context.
+- Low faithfulness indicates the model is "making things up" despite relevant chunks being present.
+
+### Context precision (Ragas)
+
+- Measures how relevant the retrieved chunks are to the question.
+- Normalized to [0, 1]; 1 means all retrieved chunks are on-topic.
+- Low context precision means the retriever is returning noisy or unrelated chunks, which can mislead the model even before generation begins.
+- Helps diagnose whether a poor answer comes from bad retrieval or bad generation.
+
+### Ragas framework
+
+- Open-source evaluation library designed for RAG pipelines.
+- Integrates with LangChain via `EvaluatorChain`.
+- Requires a question, the generated answer, and the retrieved context strings.
+- Key metrics: `faithfulness`, `context_precision`, `answer_relevancy`, `context_recall`.
+- Uses an LLM internally to score each metric, so it needs an API key.
+
+### Choosing what to measure
+
+- Start with **faithfulness** — if the model hallucinates, retrieval quality is irrelevant.
+- Add **context precision** — if faithfulness is fine but answers are still wrong, the retriever may be returning off-topic chunks.
+- Use **output accuracy** when you have a labelled dataset of question–answer pairs.
+
+---
+
 ## Working with LangChain LCEL to build RAG and retrieval chain
 
 ![RAG with LangChain — full pipeline: setup phase builds the vector store once; query phase runs the LCEL chain for every question](../assets/rag-langchain-overview.svg)
