@@ -34,7 +34,104 @@ References:
 
 ---
 
-## Working with LangChain to build RAG
+## Chunking strategy
+
+How you split documents directly affects retrieval quality. Chunks that are too large dilute relevance; chunks that are too small lose context.
+
+### Chunk size
+
+- **Large chunks** — fewer API calls, but each chunk carries noise that lowers retrieval precision; may exceed the model's context window.
+- **Small chunks** — more precise matches, but may cut sentences mid-thought and lose surrounding context.
+- A common starting point: `chunk_size=1000` characters, then tune based on the domain and model context window.
+
+### Chunk overlap
+
+- Repeats the last N characters of a chunk at the start of the next.
+- Prevents a sentence or idea that straddles a boundary from being lost entirely.
+- Too much overlap increases storage and embedding cost without proportional benefit; 10–20% of `chunk_size` is a typical range.
+
+### Splitting strategies
+
+**By characters — `CharacterTextSplitter`**
+- Splits on a single separator (default `"\n\n"`).
+- Fast and simple, but chunks can exceed `chunk_size` if the separator is rare.
+- Naive: ignores sentence or semantic boundaries.
+
+**By characters recursively — `RecursiveCharacterTextSplitter`**
+- Tries separators in order: `"\n\n"` → `"\n"` → `" "` → `""`, falling back to finer splits until chunks are small enough.
+- Still character-based and naive, but produces more consistent chunk sizes than `CharacterTextSplitter`.
+- Good default for plain text and prose.
+
+**By language type — `RecursiveCharacterTextSplitter.from_language()`**
+- Uses language-aware separators (e.g. for Python: `"\nclass "`, `"\ndef "`, `"\n\tdef "`).
+- Keeps class and function definitions together instead of splitting them mid-body.
+- Supported languages include Python, JavaScript, Markdown, HTML, and others.
+
+**By tokens — `TokenTextSplitter`**
+- Splits on token boundaries rather than characters.
+- Directly respects the model's context window (tokens are what models count, not characters).
+- Requires a tokenizer (e.g. `tiktoken` for OpenAI models).
+- Avoids the risk of a character-sized chunk that is actually over the token limit.
+
+**Semantic splitting — `SemanticChunker`**
+- Embeds sentences and groups consecutive sentences whose embeddings are similar.
+- Splits where the embedding similarity drops sharply (a "semantic break").
+- Context-aware: chunks align with topic shifts rather than arbitrary character counts.
+- Slower and more expensive than character-based methods because it calls the embedding API during splitting.
+
+| Strategy | Speed | Context-aware | Best for |
+|---|---|---|---|
+| `CharacterTextSplitter` | Fast | No | Quick prototypes |
+| `RecursiveCharacterTextSplitter` | Fast | No | General plain text |
+| `from_language()` | Fast | Partial (syntax) | Source code |
+| `TokenTextSplitter` | Fast | No | Models with strict token limits |
+| `SemanticChunker` | Slow | Yes | High-quality retrieval on prose |
+
+---
+
+## Retrieval strategy
+
+The retriever controls which chunks are returned for a given question. The right strategy depends on the query type and document content.
+
+### Dense retrieval (default)
+
+- Encodes each chunk as a single dense vector (all dimensions non-zero).
+- Retrieves by cosine similarity between the query vector and chunk vectors.
+- **Pros:** captures semantic meaning; finds relevant chunks even when phrasing differs.
+- **Cons:** computationally expensive; less precise for exact keyword matches.
+- Used by `Chroma`, Pinecone, and most vector stores with `search_type="similarity"`.
+
+### Sparse retrieval
+
+- Encodes text using word frequency; most vector components are zero.
+- Retrieves by exact or near-exact word overlap.
+- **Pros:** precise for keyword queries; handles rare words and proper nouns well; explainable.
+- **Cons:** misses paraphrases; poor generalization to unseen vocabulary.
+
+Common sparse methods:
+
+- **TF-IDF** — scores words by how unique they are to a document relative to the whole collection.
+- **BM25** — improves TF-IDF by dampening very high-frequency words; standard baseline for keyword search. Available via `BM25Retriever` in `langchain-community`.
+
+### Choosing a strategy
+
+| Situation | Recommended strategy |
+|---|---|
+| Questions phrased differently from the source text | Dense (semantic similarity) |
+| Exact names, codes, or rare terms matter | Sparse (BM25) |
+| Best of both worlds needed | Hybrid (dense + sparse combined) |
+| Short, well-structured documents | Dense, small `k` |
+| Large noisy corpora | BM25 or hybrid |
+
+### `search_type` options in `as_retriever()`
+
+- `"similarity"` — returns the top-k chunks by cosine similarity. Default and most common.
+- `"mmr"` (Maximal Marginal Relevance) — balances relevance with diversity; avoids returning near-duplicate chunks.
+- `"similarity_score_threshold"` — only returns chunks above a minimum similarity score; filters out weak matches.
+
+---
+
+## Working with LangChain LCEL to build RAG and retrieval chain
 
 ![RAG with LangChain — full pipeline: setup phase builds the vector store once; query phase runs the LCEL chain for every question](../assets/rag-langchain-overview.svg)
 
