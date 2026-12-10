@@ -302,14 +302,7 @@ print(documents[0].metadata)
 
 ![Text splitting: a long Document is split into smaller chunks by RecursiveCharacterTextSplitter; each chunk overlaps the previous by chunk_overlap characters](../assets/rag-langchain-text-splitter.svg)
 
-LLM context windows have a token limit. A document with hundreds of pages cannot fit in a single prompt. Splitting also ensures that each chunk contains a focused piece of information, so the retriever returns precisely what the question needs.
-
-LangChain provides two text splitters:
-
-- **`CharacterTextSplitter`**: splits on a single separator (default `"\n\n"`). Chunks can exceed `chunk_size` if the separator does not appear often enough.
-- **`RecursiveCharacterTextSplitter`**: tries a list of separators in order (`"\n\n"`, `"\n"`, `" "`, `""`), falling back to a finer one when chunks are still too long. Produces more consistent chunk sizes. Prefer this for most documents.
-
-**`chunk_overlap`** repeats the last N characters of a chunk at the start of the next. This preserves context across chunk boundaries — a sentence that begins near the end of one chunk is not lost.
+See [## Chunking strategy](#chunking-strategy) for a full discussion of splitter types, chunk size, and chunk overlap. This step uses `RecursiveCharacterTextSplitter` as the default.
 
 The steps in this section:
 
@@ -338,17 +331,13 @@ print(chunks[0].metadata)                       # same source and page as the or
 | `split_text(text)` | `str` | `list[str]` | None |
 | `split_documents(docs)` | `list[Document]` | `list[Document]` | Preserved from source |
 
-Tip: set `chunk_size` to roughly one-third of the model's context window, and `chunk_overlap` to 10–20% of `chunk_size`.
-
 ---
 
 ### 1.4 Embed and store chunks
 
 ![Embedding and storage: document chunks are converted to vectors by OpenAIEmbeddings and stored in Chroma; a retriever wraps the store to serve similarity queries](../assets/rag-langchain-embedding-storage.svg)
 
-Embedding converts each chunk into a vector of floats. The vector store indexes these vectors so it can retrieve the closest ones to any query vector at run time. This step makes retrieval possible.
-
-This guide uses `OpenAIEmbeddings` and `Chroma`.
+This step uses `OpenAIEmbeddings` and `Chroma`. See [## Retrieval strategy](#retrieval-strategy) for a discussion of retrieval types and `search_type` options.
 
 - **`OpenAIEmbeddings`**: calls the OpenAI embedding API. `text-embedding-3-small` returns a 1536-dimensional vector per chunk.
 - **`Chroma`**: a local, in-memory vector store. `Chroma.from_documents()` embeds all chunks and stores them in one call.
@@ -383,8 +372,6 @@ retriever = vector_store.as_retriever(
     search_kwargs={"k": 3}
 )
 ```
-
-What `as_retriever()` returns: an object that, given a plain string question, embeds the question with the same `embedding_model`, queries the vector store, and returns the top `k` chunks as a list of `Document` objects. The LCEL chain calls this automatically when the chain runs.
 
 | Object | What it holds |
 |---|---|
