@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 480" width="1260" height="480" role="img" aria-labelledby="t">
+<title id="t">Graph RAG with LangChain — full pipeline: setup phase builds the knowledge graph; query phase uses GraphCypherQAChain to answer questions</title>
+<defs>
+  <marker id="a-blue"   viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f5fa8"/></marker>
+  <marker id="a-green"  viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d4f"/></marker>
+  <marker id="a-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b26a00"/></marker>
+  <marker id="a-gray"   viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5b6270"/></marker>
+  <marker id="a-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7a3fa0"/></marker>
+</defs>
+<style>
+.h{font-family:"Segoe UI",Arial,sans-serif;font-size:17px;font-weight:700;fill:#1b2733}
+.s{font-family:"Segoe UI",Arial,sans-serif;font-size:12px;font-style:italic;fill:#1b2733}
+.m{font-family:Consolas,Menlo,monospace;font-size:12px;fill:#1b2733}
+.mb{font-family:Consolas,Menlo,monospace;font-size:13px;font-weight:700;fill:#1b2733}
+.band{font-family:"Segoe UI",Arial,sans-serif;font-size:13px;font-weight:700;fill:#5b6270;letter-spacing:0.04em}
+</style>
+<rect x="0" y="0" width="1260" height="480" rx="10" fill="#ffffff" stroke="#d0d7e2"/>
+<text x="630" y="30" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700" fill="#1b2733">Graph RAG with LangChain — full pipeline</text>
+
+<!-- Setup band -->
+<rect x="12" y="44" width="1236" height="20" rx="4" fill="#f4f6f9"/>
+<text x="630" y="58" text-anchor="middle" class="band">SETUP — run once to build the knowledge graph</text>
+
+<!-- Setup row (y=68 to 148, h=80, w=185, gap=22) -->
+<!-- Box 1: Documents (blue) -->
+<rect x="20"  y="68" width="185" height="80" rx="9" fill="#eaf1fb" stroke="#2f5fa8" stroke-width="1.6"/>
+<text x="112" y="102" text-anchor="middle" class="h">Documents</text>
+<text x="112" y="122" text-anchor="middle" class="s">text + metadata</text>
+
+<!-- Box 2: Load + Chunk (orange) -->
+<rect x="227" y="68" width="185" height="80" rx="9" fill="#fff3df" stroke="#b26a00" stroke-width="1.6"/>
+<text x="319" y="100" text-anchor="middle" class="h">Load +</text>
+<text x="319" y="120" text-anchor="middle" class="h">Chunk</text>
+<text x="319" y="140" text-anchor="middle" class="s">WikipediaLoader, TokenTextSplitter</text>
+
+<!-- Box 3: LLMGraphTransformer (purple) -->
+<rect x="434" y="68" width="185" height="80" rx="9" fill="#f3eaf8" stroke="#7a3fa0" stroke-width="1.6"/>
+<text x="526" y="98" text-anchor="middle" class="h">LLMGraph</text>
+<text x="526" y="118" text-anchor="middle" class="h">Transformer</text>
+<text x="526" y="140" text-anchor="middle" class="s">text → nodes + edges</text>
+
+<!-- Box 4: GraphDocuments (gray) -->
+<rect x="641" y="68" width="185" height="80" rx="9" fill="#f1f1f4" stroke="#5b6270" stroke-width="1.6"/>
+<text x="733" y="100" text-anchor="middle" class="h">Graph</text>
+<text x="733" y="120" text-anchor="middle" class="h">Documents</text>
+<text x="733" y="140" text-anchor="middle" class="s">nodes[ ] + relationships[ ]</text>
+
+<!-- Box 5: Neo4j (green, cylinder look) -->
+<rect x="848" y="80" width="185" height="68" rx="0" fill="#e9f6ee" stroke="#2e7d4f" stroke-width="1.6"/>
+<ellipse cx="940" cy="80" rx="92" ry="16" fill="#c8ead6" stroke="#2e7d4f" stroke-width="1.6"/>
+<ellipse cx="940" cy="148" rx="92" ry="16" fill="#e9f6ee" stroke="#2e7d4f" stroke-width="1.6"/>
+<text x="940" y="112" text-anchor="middle" class="h">Neo4j</text>
+<text x="940" y="132" text-anchor="middle" class="s">knowledge graph</text>
+
+<!-- Setup arrows -->
+<path d="M205,108 H225" fill="none" stroke="#2f5fa8" stroke-width="2.2" marker-end="url(#a-orange)"/>
+<path d="M412,108 H432" fill="none" stroke="#b26a00" stroke-width="2.2" marker-end="url(#a-purple)"/>
+<path d="M619,108 H639" fill="none" stroke="#7a3fa0" stroke-width="2.2" marker-end="url(#a-gray)"/>
+<path d="M826,108 H846" fill="none" stroke="#5b6270" stroke-width="2.2" marker-end="url(#a-green)"/>
+
+<!-- Arrow labels -->
+<text x="316" y="62" text-anchor="middle" class="m">load() / split()</text>
+<text x="524" y="62" text-anchor="middle" class="m">convert_to_graph_documents()</text>
+<text x="732" y="62" text-anchor="middle" class="m">add_graph_documents()</text>
+
+<!-- Query band -->
+<rect x="12" y="175" width="1236" height="20" rx="4" fill="#f4f6f9"/>
+<text x="630" y="189" text-anchor="middle" class="band">QUERY — per user question</text>
+
+<!-- Query row (y=200 to 310, h=110) -->
+<!-- Question input -->
+<rect x="20"  y="200" width="175" height="110" rx="9" fill="#f1f1f4" stroke="#5b6270" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="107" y="250" text-anchor="middle" class="h">User</text>
+<text x="107" y="270" text-anchor="middle" class="h">Question</text>
+<text x="107" y="292" text-anchor="middle" class="s">plain string</text>
+
+<!-- Cypher LLM -->
+<rect x="225" y="200" width="195" height="110" rx="9" fill="#f3eaf8" stroke="#7a3fa0" stroke-width="1.6"/>
+<text x="322" y="244" text-anchor="middle" class="h">Cypher</text>
+<text x="322" y="264" text-anchor="middle" class="h">LLM</text>
+<text x="322" y="288" text-anchor="middle" class="s">natural language → Cypher</text>
+
+<!-- Neo4j Graph Query -->
+<rect x="450" y="200" width="195" height="110" rx="9" fill="#e9f6ee" stroke="#2e7d4f" stroke-width="1.6"/>
+<text x="547" y="244" text-anchor="middle" class="h">Graph</text>
+<text x="547" y="264" text-anchor="middle" class="h">Query</text>
+<text x="547" y="288" text-anchor="middle" class="s">executes Cypher on Neo4j</text>
+
+<!-- QA LLM -->
+<rect x="675" y="200" width="195" height="110" rx="9" fill="#f3eaf8" stroke="#7a3fa0" stroke-width="1.6"/>
+<text x="772" y="244" text-anchor="middle" class="h">QA</text>
+<text x="772" y="264" text-anchor="middle" class="h">LLM</text>
+<text x="772" y="288" text-anchor="middle" class="s">results → natural language</text>
+
+<!-- Answer output -->
+<rect x="900" y="215" width="175" height="80" rx="9" fill="#f1f1f4" stroke="#5b6270" stroke-width="1.2" stroke-dasharray="5 3"/>
+<text x="987" y="250" text-anchor="middle" class="h">Answer</text>
+<text x="987" y="270" text-anchor="middle" class="s">plain string</text>
+
+<!-- Query arrows -->
+<path d="M195,255 H223" fill="none" stroke="#5b6270" stroke-width="2.2" marker-end="url(#a-purple)"/>
+<path d="M420,255 H448" fill="none" stroke="#7a3fa0" stroke-width="2.2" marker-end="url(#a-green)"/>
+<path d="M645,255 H673" fill="none" stroke="#2e7d4f" stroke-width="2.2" marker-end="url(#a-purple)"/>
+<path d="M870,255 H898" fill="none" stroke="#7a3fa0" stroke-width="2.2" marker-end="url(#a-gray)"/>
+
+<!-- Arrow labels under -->
+<text x="210" y="244" text-anchor="middle" class="m">question</text>
+<text x="435" y="244" text-anchor="middle" class="m">Cypher</text>
+<text x="660" y="244" text-anchor="middle" class="m">results</text>
+
+<!-- Vertical dashed arrow from Neo4j store to Graph Query -->
+<path d="M940,164 V182 H547 V198" fill="none" stroke="#2e7d4f" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#a-green)"/>
+<text x="750" y="180" text-anchor="middle" class="s">queries at run time</text>
+
+<!-- GraphCypherQAChain wrapper label -->
+<rect x="218" y="334" width="662" height="22" rx="5" fill="#f8f9fb" stroke="#c8cdd6" stroke-width="1"/>
+<text x="549" y="349" text-anchor="middle" class="mb">GraphCypherQAChain.from_llm(llm=llm, graph=graph, verbose=True)</text>
+
+<!-- Chain label -->
+<text x="549" y="326" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="700" fill="#5b6270">wrapped in GraphCypherQAChain</text>
+<rect x="216" y="192" width="666" height="124" rx="8" fill="none" stroke="#c8cdd6" stroke-width="1.4" stroke-dasharray="6 4"/>
+
+</svg>

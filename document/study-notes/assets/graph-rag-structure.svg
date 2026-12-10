@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 340" width="1260" height="340" role="img" aria-labelledby="t">
+<title id="t">Graph structure: nodes represent entities with an id and type; edges are directed, typed relationships between nodes; example shows LLM, OpenAI, GPT-4 and NLP Tasks connected by DEVELOPED_BY, RELEASED, and PERFORMS relationships</title>
+<defs>
+  <marker id="a-blue"   viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f5fa8"/></marker>
+  <marker id="a-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b26a00"/></marker>
+  <marker id="a-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7a3fa0"/></marker>
+  <marker id="a-green"  viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d4f"/></marker>
+</defs>
+<style>
+.h{font-family:"Segoe UI",Arial,sans-serif;font-size:17px;font-weight:700;fill:#1b2733}
+.s{font-family:"Segoe UI",Arial,sans-serif;font-size:12px;font-style:italic;fill:#1b2733}
+.m{font-family:Consolas,Menlo,monospace;font-size:12px;fill:#1b2733}
+.el{font-family:Consolas,Menlo,monospace;font-size:11px;font-weight:700;fill:#1b2733}
+</style>
+<rect x="0" y="0" width="1260" height="340" rx="10" fill="#ffffff" stroke="#d0d7e2"/>
+<text x="630" y="28" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700" fill="#1b2733">Graph structure — nodes and edges</text>
+
+<!-- Left: concept boxes -->
+<!-- Node concept -->
+<rect x="20" y="52" width="250" height="100" rx="9" fill="#eaf1fb" stroke="#2f5fa8" stroke-width="1.6"/>
+<text x="145" y="78"  text-anchor="middle" class="h">Node</text>
+<text x="145" y="98"  text-anchor="middle" class="s">entity with id, type, and properties</text>
+<text x="145" y="116" text-anchor="middle" class="m">Node(id='Llm', type='Concept')</text>
+<text x="145" y="136" text-anchor="middle" class="s">LLM · OpenAI · GPT-4 · Person · Paper</text>
+
+<!-- Edge concept -->
+<rect x="20" y="175" width="250" height="100" rx="9" fill="#fff3df" stroke="#b26a00" stroke-width="1.6"/>
+<text x="145" y="201" text-anchor="middle" class="h">Edge (Relationship)</text>
+<text x="145" y="221" text-anchor="middle" class="s">directed, typed connection between nodes</text>
+<text x="145" y="239" text-anchor="middle" class="m">Relationship(source, target, type)</text>
+<text x="145" y="259" text-anchor="middle" class="s">DEVELOPED_BY · BASED_ON · PERFORMS</text>
+
+<!-- Separator -->
+<line x1="292" y1="44" x2="292" y2="300" stroke="#d0d7e2" stroke-width="1.5"/>
+
+<!-- Right: visual mini graph -->
+<!-- Node: LLM (blue) center=(460, 170) r=55 -->
+<circle cx="460" cy="170" r="55" fill="#eaf1fb" stroke="#2f5fa8" stroke-width="2"/>
+<text x="460" y="165" text-anchor="middle" class="h">LLM</text>
+<text x="460" y="184" text-anchor="middle" class="s">Concept</text>
+
+<!-- Node: OpenAI (orange) center=(740, 80) r=55 -->
+<circle cx="740" cy="80" r="55" fill="#fff3df" stroke="#b26a00" stroke-width="2"/>
+<text x="740" y="75" text-anchor="middle" class="h">OpenAI</text>
+<text x="740" y="94" text-anchor="middle" class="s">Organization</text>
+
+<!-- Node: GPT-4 (purple) center=(990, 80) r=55 -->
+<circle cx="990" cy="80" r="55" fill="#f3eaf8" stroke="#7a3fa0" stroke-width="2"/>
+<text x="990" y="75" text-anchor="middle" class="h">GPT-4</text>
+<text x="990" y="94" text-anchor="middle" class="s">Model</text>
+
+<!-- Node: NLP Tasks (green) center=(740, 265) r=55 -->
+<circle cx="740" cy="265" r="55" fill="#e9f6ee" stroke="#2e7d4f" stroke-width="2"/>
+<text x="740" y="260" text-anchor="middle" class="h">NLP Tasks</text>
+<text x="740" y="279" text-anchor="middle" class="s">Concept</text>
+
+<!-- Edge: LLM → OpenAI  DEVELOPED_BY -->
+<!-- LLM(460,170) → OpenAI(740,80): dir(280,-90), norm≈294, unit(0.952,-0.306) -->
+<!-- start: (460+55*0.952, 170+55*(-0.306))=(512,153) end: (740-55*0.952,80-55*(-0.306))=(688,97) -->
+<path d="M512,153 L688,97" fill="none" stroke="#b26a00" stroke-width="2" marker-end="url(#a-orange)"/>
+<rect x="547" y="102" width="120" height="20" rx="4" fill="#ffffff" stroke="#b26a00" stroke-width="1"/>
+<text x="607" y="116" text-anchor="middle" class="el">DEVELOPED_BY</text>
+
+<!-- Edge: OpenAI → GPT-4  RELEASED -->
+<!-- straight horizontal: (795,80) → (935,80) -->
+<path d="M795,80 L935,80" fill="none" stroke="#7a3fa0" stroke-width="2" marker-end="url(#a-purple)"/>
+<rect x="828" y="62" width="78" height="20" rx="4" fill="#ffffff" stroke="#7a3fa0" stroke-width="1"/>
+<text x="867" y="76" text-anchor="middle" class="el">RELEASED</text>
+
+<!-- Edge: LLM → NLP Tasks  PERFORMS -->
+<!-- LLM(460,170) → NLP(740,265): dir(280,95), norm≈296, unit(0.946,0.321) -->
+<!-- start: (460+55*0.946,170+55*0.321)=(512,188) end: (740-55*0.946,265-55*0.321)=(688,247) -->
+<path d="M512,188 L688,247" fill="none" stroke="#2e7d4f" stroke-width="2" marker-end="url(#a-green)"/>
+<rect x="563" y="222" width="85" height="20" rx="4" fill="#ffffff" stroke="#2e7d4f" stroke-width="1"/>
+<text x="605" y="236" text-anchor="middle" class="el">PERFORMS</text>
+
+<!-- Caption under graph -->
+<text x="740" y="324" text-anchor="middle" class="s">LLMGraphTransformer extracts these nodes and edges automatically from your text</text>
+
+</svg>

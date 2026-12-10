@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 400" width="1260" height="400" role="img" aria-labelledby="t">
+<title id="t">GraphCypherQAChain flow: a user question is used to generate a Cypher query via an LLM; the query runs on Neo4j and returns graph results; a second LLM pass generates the final natural language answer</title>
+<defs>
+  <marker id="a-green"  viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d4f"/></marker>
+  <marker id="a-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b26a00"/></marker>
+  <marker id="a-gray"   viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5b6270"/></marker>
+  <marker id="a-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7a3fa0"/></marker>
+</defs>
+<style>
+.h{font-family:"Segoe UI",Arial,sans-serif;font-size:17px;font-weight:700;fill:#1b2733}
+.s{font-family:"Segoe UI",Arial,sans-serif;font-size:12px;font-style:italic;fill:#1b2733}
+.m{font-family:Consolas,Menlo,monospace;font-size:12px;fill:#1b2733}
+.mb{font-family:Consolas,Menlo,monospace;font-size:13px;font-weight:700;fill:#1b2733}
+</style>
+<rect x="0" y="0" width="1260" height="400" rx="10" fill="#ffffff" stroke="#d0d7e2"/>
+<text x="630" y="28" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700" fill="#1b2733">GraphCypherQAChain — natural language to graph to answer</text>
+
+<!-- Graph Schema input (top, feeds into Cypher LLM) -->
+<rect x="250" y="50" width="195" height="58" rx="9" fill="#e9f6ee" stroke="#2e7d4f" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="347" y="75"  text-anchor="middle" class="h">Graph Schema</text>
+<text x="347" y="94"  text-anchor="middle" class="s">graph.get_schema / refresh_schema()</text>
+
+<!-- Schema → Cypher LLM arrow -->
+<path d="M347,108 V148" fill="none" stroke="#2e7d4f" stroke-width="1.8" marker-end="url(#a-purple)"/>
+<text x="393" y="135" class="s">schema context</text>
+
+<!-- Main chain row (y=150 to 260, h=110) -->
+<!-- Question input (gray dashed) -->
+<rect x="20"  y="150" width="175" height="110" rx="9" fill="#f1f1f4" stroke="#5b6270" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="107" y="198" text-anchor="middle" class="h">User</text>
+<text x="107" y="218" text-anchor="middle" class="h">Question</text>
+<text x="107" y="242" text-anchor="middle" class="s">chain.invoke({"query":"..."})</text>
+
+<!-- Cypher LLM (purple) -->
+<rect x="225" y="150" width="195" height="110" rx="9" fill="#f3eaf8" stroke="#7a3fa0" stroke-width="1.6"/>
+<text x="322" y="196" text-anchor="middle" class="h">Cypher</text>
+<text x="322" y="216" text-anchor="middle" class="h">LLM</text>
+<text x="322" y="240" text-anchor="middle" class="s">generates Cypher query</text>
+
+<!-- Neo4j (green) -->
+<rect x="450" y="150" width="195" height="110" rx="9" fill="#e9f6ee" stroke="#2e7d4f" stroke-width="1.6"/>
+<text x="547" y="196" text-anchor="middle" class="h">Neo4j</text>
+<text x="547" y="216" text-anchor="middle" class="h">Graph Query</text>
+<text x="547" y="240" text-anchor="middle" class="s">executes Cypher, returns rows</text>
+
+<!-- QA LLM (purple) -->
+<rect x="675" y="150" width="195" height="110" rx="9" fill="#f3eaf8" stroke="#7a3fa0" stroke-width="1.6"/>
+<text x="772" y="196" text-anchor="middle" class="h">QA</text>
+<text x="772" y="216" text-anchor="middle" class="h">LLM</text>
+<text x="772" y="240" text-anchor="middle" class="s">results → natural language</text>
+
+<!-- Answer output (gray dashed) -->
+<rect x="900" y="170" width="175" height="70" rx="9" fill="#f1f1f4" stroke="#5b6270" stroke-width="1.2" stroke-dasharray="5 3"/>
+<text x="987" y="200" text-anchor="middle" class="h">Answer</text>
+<text x="987" y="220" text-anchor="middle" class="s">plain string</text>
+
+<!-- Main chain arrows -->
+<path d="M195,205 H223" fill="none" stroke="#5b6270" stroke-width="2.2" marker-end="url(#a-purple)"/>
+<path d="M420,205 H448" fill="none" stroke="#7a3fa0" stroke-width="2.2" marker-end="url(#a-green)"/>
+<path d="M645,205 H673" fill="none" stroke="#2e7d4f" stroke-width="2.2" marker-end="url(#a-purple)"/>
+<path d="M870,205 H898" fill="none" stroke="#7a3fa0" stroke-width="2.2" marker-end="url(#a-gray)"/>
+
+<!-- Arrow labels above arrows -->
+<text x="210" y="196" text-anchor="middle" class="m">question</text>
+<text x="435" y="145" text-anchor="middle" class="m">MATCH (n:Model)...</text>
+<text x="660" y="145" text-anchor="middle" class="m">[{'id': 'GPT-4'}]</text>
+
+<!-- Question passthrough to QA LLM (dashed curved path below) -->
+<path d="M107,260 V290 H772 V262" fill="none" stroke="#5b6270" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#a-purple)"/>
+<text x="440" y="308" text-anchor="middle" class="s">original question passed through for answer generation</text>
+
+<!-- Customization note -->
+<rect x="20" y="330" width="1220" height="58" rx="8" fill="#f8f9fb" stroke="#c8cdd6" stroke-width="1"/>
+<text x="630" y="354" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="700" fill="#1b2733">Customisation options on GraphCypherQAChain.from_llm()</text>
+<text x="630" y="374" text-anchor="middle" class="m">cypher_llm=...   qa_llm=...   cypher_prompt=...   validate_cypher=True   exclude_types=[...]</text>
+
+</svg>
