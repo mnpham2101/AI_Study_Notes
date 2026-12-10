@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 440" width="1260" height="440" role="img" aria-labelledby="t">
+<title id="t">LCEL retrieval chain: a user question enters the chain; the retriever fetches context from the vector store while RunnablePassthrough carries the question; both feed ChatPromptTemplate, which passes the filled prompt to ChatOpenAI, then StrOutputParser returns the final answer</title>
+<defs>
+  <marker id="a-blue"   viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f5fa8"/></marker>
+  <marker id="a-green"  viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d4f"/></marker>
+  <marker id="a-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b26a00"/></marker>
+  <marker id="a-gray"   viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5b6270"/></marker>
+  <marker id="a-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7a3fa0"/></marker>
+</defs>
+<style>
+.h{font-family:"Segoe UI",Arial,sans-serif;font-size:17px;font-weight:700;fill:#1b2733}
+.s{font-family:"Segoe UI",Arial,sans-serif;font-size:12px;font-style:italic;fill:#1b2733}
+.m{font-family:Consolas,Menlo,monospace;font-size:12px;fill:#1b2733}
+.mb{font-family:Consolas,Menlo,monospace;font-size:13px;font-weight:700;fill:#1b2733}
+</style>
+<rect x="0" y="0" width="1260" height="440" rx="10" fill="#ffffff" stroke="#d0d7e2"/>
+<text x="630" y="30" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700" fill="#1b2733">LCEL retrieval chain — four components piped together</text>
+
+<!-- ── INPUT ───────────────────────────────────────────── -->
+<!-- User question (top left) -->
+<rect x="20" y="52" width="260" height="58" rx="9" fill="#f1f1f4" stroke="#5b6270" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="150" y="77" text-anchor="middle" class="mb">chain.invoke("question")</text>
+<text x="150" y="96" text-anchor="middle" class="s">plain string — the user's question</text>
+
+<!-- Vector Store (top right, from setup) -->
+<rect x="910" y="52" width="200" height="58" rx="9" fill="#e9f6ee" stroke="#2e7d4f" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="1010" y="77" text-anchor="middle" class="h">Vector Store</text>
+<text x="1010" y="96" text-anchor="middle" class="s">Chroma (from setup)</text>
+
+<!-- ── COMPONENT 1: dict ──────────────────────────────── -->
+<rect x="20" y="155" width="310" height="120" rx="9" fill="#f1f1f4" stroke="#5b6270" stroke-width="1.6"/>
+<text x="175" y="180" text-anchor="middle" class="mb">{"context": retriever,</text>
+<text x="175" y="200" text-anchor="middle" class="mb"> "question": passthrough}</text>
+<!-- labels inside -->
+<rect x="35" y="210" width="130" height="48" rx="5" fill="#e9f6ee" stroke="#2e7d4f" stroke-width="1"/>
+<text x="100" y="230" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" fill="#2e7d4f">retriever</text>
+<text x="100" y="248" text-anchor="middle" class="s">fetches top-k docs</text>
+<rect x="180" y="210" width="135" height="48" rx="5" fill="#f1f1f4" stroke="#5b6270" stroke-width="1"/>
+<text x="247" y="230" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" fill="#5b6270">passthrough</text>
+<text x="247" y="248" text-anchor="middle" class="s">carries question</text>
+
+<!-- ── COMPONENT 2: ChatPromptTemplate ───────────────── -->
+<rect x="380" y="155" width="200" height="120" rx="9" fill="#fff3df" stroke="#b26a00" stroke-width="1.6"/>
+<text x="480" y="202" text-anchor="middle" class="h">ChatPrompt</text>
+<text x="480" y="222" text-anchor="middle" class="h">Template</text>
+<text x="480" y="248" text-anchor="middle" class="s">fills {context} and {question}</text>
+
+<!-- ── COMPONENT 3: ChatOpenAI ───────────────────────── -->
+<rect x="630" y="155" width="200" height="120" rx="9" fill="#f3eaf8" stroke="#7a3fa0" stroke-width="1.6"/>
+<text x="730" y="202" text-anchor="middle" class="h">ChatOpenAI</text>
+<text x="730" y="222" text-anchor="middle" class="s">gpt-4o-mini</text>
+<text x="730" y="248" text-anchor="middle" class="s">returns AIMessage</text>
+
+<!-- ── COMPONENT 4: StrOutputParser ──────────────────── -->
+<rect x="880" y="155" width="200" height="120" rx="9" fill="#eaf1fb" stroke="#2f5fa8" stroke-width="1.6"/>
+<text x="980" y="196" text-anchor="middle" class="h">StrOutput</text>
+<text x="980" y="216" text-anchor="middle" class="h">Parser</text>
+<text x="980" y="248" text-anchor="middle" class="s">AIMessage → plain str</text>
+
+<!-- ── ANSWER output ──────────────────────────────────── -->
+<rect x="1115" y="175" width="130" height="80" rx="9" fill="#f1f1f4" stroke="#5b6270" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="1180" y="210" text-anchor="middle" class="h">Answer</text>
+<text x="1180" y="230" text-anchor="middle" class="s">plain string</text>
+
+<!-- ── ARROWS ─────────────────────────────────────────── -->
+<!-- invoke input → dict (passthrough side) -->
+<path d="M150,110 V153" fill="none" stroke="#5b6270" stroke-width="1.8" marker-end="url(#a-gray)"/>
+<text x="80" y="140" class="s">question</text>
+
+<!-- Vector store → dict (retriever side) -->
+<path d="M1010,110 V136 H100 V153" fill="none" stroke="#2e7d4f" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#a-green)"/>
+<text x="590" y="130" text-anchor="middle" class="s">retriever queries store with embedded question</text>
+
+<!-- dict → prompt -->
+<path d="M330,215 H378" fill="none" stroke="#5b6270" stroke-width="2.2" marker-end="url(#a-orange)"/>
+<text x="354" y="208" text-anchor="middle" class="m">|</text>
+
+<!-- prompt → llm -->
+<path d="M580,215 H628" fill="none" stroke="#b26a00" stroke-width="2.2" marker-end="url(#a-purple)"/>
+<text x="604" y="208" text-anchor="middle" class="m">|</text>
+
+<!-- llm → parser -->
+<path d="M830,215 H878" fill="none" stroke="#7a3fa0" stroke-width="2.2" marker-end="url(#a-blue)"/>
+<text x="854" y="208" text-anchor="middle" class="m">|</text>
+
+<!-- parser → answer -->
+<path d="M1080,215 H1113" fill="none" stroke="#2f5fa8" stroke-width="2.2" marker-end="url(#a-gray)"/>
+
+<!-- ── LCEL EXPRESSION at bottom ──────────────────────── -->
+<rect x="20" y="310" width="1220" height="110" rx="9" fill="#f8f9fb" stroke="#c8cdd6" stroke-width="1"/>
+<text x="630" y="338" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="700" fill="#1b2733">LCEL expression</text>
+<text x="630" y="362" text-anchor="middle" class="mb">chain = (</text>
+<text x="630" y="382" text-anchor="middle" class="mb">    {"context": retriever, "question": RunnablePassthrough()} | prompt | llm | StrOutputParser()</text>
+<text x="630" y="402" text-anchor="middle" class="mb">)</text>
+
+<!-- ── STEP LABELS under each component ──────────────── -->
+<text x="175" y="290" text-anchor="middle" class="s">① provide context + question</text>
+<text x="480" y="290" text-anchor="middle" class="s">② build filled prompt</text>
+<text x="730" y="290" text-anchor="middle" class="s">③ call the model</text>
+<text x="980" y="290" text-anchor="middle" class="s">④ parse to string</text>
+
+</svg>

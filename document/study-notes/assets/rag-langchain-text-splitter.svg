@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 300" width="1260" height="300" role="img" aria-labelledby="t">
+<title id="t">Text splitting: a long Document is split by RecursiveCharacterTextSplitter into smaller chunks with an overlap between consecutive chunks</title>
+<defs>
+  <marker id="a-gray"   viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5b6270"/></marker>
+  <marker id="a-blue"   viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f5fa8"/></marker>
+</defs>
+<style>
+.h{font-family:"Segoe UI",Arial,sans-serif;font-size:17px;font-weight:700;fill:#1b2733}
+.s{font-family:"Segoe UI",Arial,sans-serif;font-size:12px;font-style:italic;fill:#1b2733}
+.m{font-family:Consolas,Menlo,monospace;font-size:12px;fill:#1b2733}
+.mb{font-family:Consolas,Menlo,monospace;font-size:13px;font-weight:700;fill:#1b2733}
+</style>
+<rect x="0" y="0" width="1260" height="300" rx="10" fill="#ffffff" stroke="#d0d7e2"/>
+<text x="630" y="30" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700" fill="#1b2733">Text splitting — long document to sized chunks</text>
+
+<!-- Input Document box (left, tall) -->
+<rect x="20" y="55" width="190" height="210" rx="9" fill="#eaf1fb" stroke="#2f5fa8" stroke-width="1.6"/>
+<text x="115" y="80" text-anchor="middle" class="h">Document</text>
+<text x="115" y="98" text-anchor="middle" class="s">long text</text>
+<!-- Horizontal line strips to suggest a long document -->
+<line x1="38" y1="112" x2="192" y2="112" stroke="#2f5fa8" stroke-width="1" stroke-dasharray="3 2"/>
+<line x1="38" y1="124" x2="192" y2="124" stroke="#2f5fa8" stroke-width="1" stroke-dasharray="3 2"/>
+<line x1="38" y1="136" x2="192" y2="136" stroke="#2f5fa8" stroke-width="1" stroke-dasharray="3 2"/>
+<line x1="38" y1="148" x2="192" y2="148" stroke="#2f5fa8" stroke-width="1" stroke-dasharray="3 2"/>
+<line x1="38" y1="160" x2="192" y2="160" stroke="#2f5fa8" stroke-width="1" stroke-dasharray="3 2"/>
+<line x1="38" y1="172" x2="192" y2="172" stroke="#2f5fa8" stroke-width="1" stroke-dasharray="3 2"/>
+<line x1="38" y1="184" x2="192" y2="184" stroke="#2f5fa8" stroke-width="1" stroke-dasharray="3 2"/>
+<line x1="38" y1="196" x2="192" y2="196" stroke="#2f5fa8" stroke-width="1" stroke-dasharray="3 2"/>
+<line x1="38" y1="208" x2="192" y2="208" stroke="#2f5fa8" stroke-width="1" stroke-dasharray="3 2"/>
+<line x1="38" y1="220" x2="192" y2="220" stroke="#2f5fa8" stroke-width="1" stroke-dasharray="3 2"/>
+<line x1="38" y1="232" x2="140" y2="232" stroke="#2f5fa8" stroke-width="1" stroke-dasharray="3 2"/>
+
+<!-- Arrow to splitter -->
+<path d="M210,160 H268" fill="none" stroke="#2f5fa8" stroke-width="2.2" marker-end="url(#a-blue)"/>
+
+<!-- Splitter box (center) -->
+<rect x="270" y="55" width="230" height="210" rx="9" fill="#f1f1f4" stroke="#5b6270" stroke-width="1.6"/>
+<text x="385" y="90" text-anchor="middle" class="h">Recursive</text>
+<text x="385" y="110" text-anchor="middle" class="h">Character</text>
+<text x="385" y="130" text-anchor="middle" class="h">TextSplitter</text>
+<text x="385" y="162" text-anchor="middle" class="m">chunk_size = 1000</text>
+<text x="385" y="182" text-anchor="middle" class="m">chunk_overlap = 200</text>
+<text x="385" y="210" text-anchor="middle" class="s">tries separators in order:</text>
+<text x="385" y="228" text-anchor="middle" class="m">"\n\n", "\n", " ", ""</text>
+
+<!-- Arrow to chunks -->
+<path d="M500,160 H558" fill="none" stroke="#5b6270" stroke-width="2.2" marker-end="url(#a-gray)"/>
+
+<!-- Chunk boxes (right side, 3 boxes showing overlap) -->
+<!-- Chunk 1 -->
+<rect x="560" y="55"  width="210" height="90" rx="9" fill="#eaf1fb" stroke="#2f5fa8" stroke-width="1.6"/>
+<text x="665" y="82"  text-anchor="middle" class="h">Chunk 1</text>
+<text x="665" y="102" text-anchor="middle" class="s">characters 0 – 1000</text>
+<text x="665" y="122" text-anchor="middle" class="m">metadata preserved</text>
+
+<!-- Chunk 2 (overlaps with chunk 1 by chunk_overlap) -->
+<rect x="560" y="162" width="210" height="90" rx="9" fill="#eaf1fb" stroke="#2f5fa8" stroke-width="1.6"/>
+<text x="665" y="189" text-anchor="middle" class="h">Chunk 2</text>
+<text x="665" y="209" text-anchor="middle" class="s">characters 800 – 1800</text>
+<text x="665" y="229" text-anchor="middle" class="m">metadata preserved</text>
+
+<!-- Overlap bracket between chunk 1 and 2 -->
+<rect x="786" y="118" width="60" height="62" rx="4" fill="#fff3df" stroke="#b26a00" stroke-width="1.4"/>
+<text x="816" y="143" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="11" font-weight="700" fill="#b26a00">over-</text>
+<text x="816" y="157" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="11" font-weight="700" fill="#b26a00">lap</text>
+<text x="816" y="171" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="10" font-style="italic" fill="#b26a00">200 ch</text>
+<!-- bracket lines -->
+<line x1="786" y1="100" x2="786" y2="118" stroke="#b26a00" stroke-width="1.4"/>
+<line x1="786" y1="180" x2="786" y2="208" stroke="#b26a00" stroke-width="1.4"/>
+
+<!-- Chunk 3 (...) -->
+<rect x="560" y="268" width="210" height="22" rx="5" fill="#f1f1f4" stroke="#5b6270" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="665" y="283" text-anchor="middle" class="s">... more chunks</text>
+
+<!-- Arrow labels -->
+<text x="240" y="150" text-anchor="middle" class="m">split_documents()</text>
+
+<!-- Branching arrows from splitter to each chunk -->
+<path d="M500,100  H558" fill="none" stroke="#5b6270" stroke-width="1.8" marker-end="url(#a-gray)"/>
+<path d="M500,207  H558" fill="none" stroke="#5b6270" stroke-width="1.8" marker-end="url(#a-gray)"/>
+<path d="M500,278  H558" fill="none" stroke="#5b6270" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#a-gray)"/>
+
+<!-- Re-draw single main arrow going to y=160 as a vertical split line -->
+<line x1="558" y1="100" x2="558" y2="278" stroke="#5b6270" stroke-width="1.8"/>
+
+<!-- Split all annotation -->
+<text x="900" y="78" text-anchor="start" class="s">split_text() → list[str]</text>
+<text x="900" y="98" text-anchor="start" class="s">split_documents() → list[Document]</text>
+<text x="900" y="124" text-anchor="start" class="s">Use split_documents() to keep metadata.</text>
+
+</svg>

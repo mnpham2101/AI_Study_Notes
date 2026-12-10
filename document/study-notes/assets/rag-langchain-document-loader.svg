@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 280" width="1260" height="280" role="img" aria-labelledby="t">
+<title id="t">Document loaders: CSV, PDF, and HTML files are passed to a loader; each returns a list of Document objects with page_content and metadata</title>
+<defs>
+  <marker id="a-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b26a00"/></marker>
+  <marker id="a-gray"   viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5b6270"/></marker>
+</defs>
+<style>
+.h{font-family:"Segoe UI",Arial,sans-serif;font-size:17px;font-weight:700;fill:#1b2733}
+.s{font-family:"Segoe UI",Arial,sans-serif;font-size:12px;font-style:italic;fill:#1b2733}
+.m{font-family:Consolas,Menlo,monospace;font-size:12px;fill:#1b2733}
+.mb{font-family:Consolas,Menlo,monospace;font-size:13px;font-weight:700;fill:#1b2733}
+</style>
+<rect x="0" y="0" width="1260" height="280" rx="10" fill="#ffffff" stroke="#d0d7e2"/>
+<text x="630" y="30" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700" fill="#1b2733">Document loaders — file to Document object</text>
+
+<!-- File type boxes (left column, stacked) -->
+<rect x="20"  y="50"  width="140" height="52" rx="9" fill="#eaf1fb" stroke="#2f5fa8" stroke-width="1.6"/>
+<text x="90" y="72"  text-anchor="middle" class="h">CSV</text>
+<text x="90" y="92"  text-anchor="middle" class="s">CSVLoader</text>
+
+<rect x="20"  y="118" width="140" height="52" rx="9" fill="#fff3df" stroke="#b26a00" stroke-width="1.6"/>
+<text x="90" y="140" text-anchor="middle" class="h">PDF</text>
+<text x="90" y="160" text-anchor="middle" class="s">PyPDFLoader</text>
+
+<rect x="20"  y="186" width="140" height="52" rx="9" fill="#e9f6ee" stroke="#2e7d4f" stroke-width="1.6"/>
+<text x="90" y="208" text-anchor="middle" class="h">HTML</text>
+<text x="90" y="228" text-anchor="middle" class="s">UnstructuredHTMLLoader</text>
+
+<!-- Arrows from file boxes converging into loader -->
+<path d="M160,76  H210 Q230,76  230,100  V130" fill="none" stroke="#2f5fa8" stroke-width="1.8"/>
+<path d="M160,144 H230 V130"                   fill="none" stroke="#b26a00" stroke-width="1.8"/>
+<path d="M160,212 H210 Q230,212 230,188 V162"  fill="none" stroke="#2e7d4f" stroke-width="1.8"/>
+<path d="M230,130 V162"                        fill="none" stroke="#5b6270" stroke-width="1.8" marker-end="url(#a-orange)"/>
+
+<!-- Document Loader box (tall, center) -->
+<rect x="250" y="68" width="200" height="150" rx="9" fill="#fff3df" stroke="#b26a00" stroke-width="1.6"/>
+<text x="350" y="128" text-anchor="middle" class="h">Document</text>
+<text x="350" y="150" text-anchor="middle" class="h">Loader</text>
+<text x="350" y="174" text-anchor="middle" class="s">loader.load()</text>
+<text x="350" y="192" text-anchor="middle" class="s">returns list[Document]</text>
+
+<!-- Arrow from loader to output -->
+<path d="M450,143 H498" fill="none" stroke="#b26a00" stroke-width="2.2" marker-end="url(#a-orange)"/>
+
+<!-- Document output box (right, tall) -->
+<rect x="500" y="45" width="740" height="195" rx="9" fill="#f1f1f4" stroke="#5b6270" stroke-width="1.6"/>
+<text x="870" y="68" text-anchor="middle" class="h">Document</text>
+<!-- Inner code block -->
+<rect x="520" y="78" width="700" height="145" rx="6" fill="#ffffff" stroke="#c8cdd6" stroke-width="1"/>
+<text x="535" y="100" class="mb">Document(</text>
+<text x="555" y="120" class="m">page_content = "Retrieval-Augmented Generation for...",</text>
+<text x="555" y="140" class="m">metadata = {</text>
+<text x="575" y="158" class="m">'source': 'research_paper.pdf',</text>
+<text x="575" y="176" class="m">'page': 0        # row index for CSV; page number for PDF</text>
+<text x="555" y="196" class="m">}</text>
+<text x="535" y="214" class="mb">)</text>
+
+</svg>

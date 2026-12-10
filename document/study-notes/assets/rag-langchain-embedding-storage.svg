@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 280" width="1260" height="280" role="img" aria-labelledby="t">
+<title id="t">Embedding and storage: document chunks are embedded by OpenAIEmbeddings and stored in Chroma; a retriever wraps the vector store to serve queries</title>
+<defs>
+  <marker id="a-green"  viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d4f"/></marker>
+  <marker id="a-gray"   viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5b6270"/></marker>
+</defs>
+<style>
+.h{font-family:"Segoe UI",Arial,sans-serif;font-size:17px;font-weight:700;fill:#1b2733}
+.s{font-family:"Segoe UI",Arial,sans-serif;font-size:12px;font-style:italic;fill:#1b2733}
+.m{font-family:Consolas,Menlo,monospace;font-size:12px;fill:#1b2733}
+</style>
+<rect x="0" y="0" width="1260" height="280" rx="10" fill="#ffffff" stroke="#d0d7e2"/>
+<text x="630" y="30" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700" fill="#1b2733">Embedding and storing — chunks to vector store</text>
+
+<!-- Box 1: Chunks (blue) -->
+<rect x="20" y="70" width="175" height="140" rx="9" fill="#eaf1fb" stroke="#2f5fa8" stroke-width="1.6"/>
+<text x="107" y="102" text-anchor="middle" class="h">Chunks</text>
+<text x="107" y="122" text-anchor="middle" class="s">list[Document]</text>
+<!-- mini chunk lines -->
+<rect x="38" y="134" width="139" height="18" rx="3" fill="#ffffff" stroke="#2f5fa8" stroke-width="1"/>
+<rect x="38" y="158" width="139" height="18" rx="3" fill="#ffffff" stroke="#2f5fa8" stroke-width="1"/>
+<rect x="38" y="182" width="100" height="18" rx="3" fill="#ffffff" stroke="#2f5fa8" stroke-width="1"/>
+
+<!-- Arrow 1 -->
+<path d="M195,140 H238" fill="none" stroke="#2f5fa8" stroke-width="2.2" marker-end="url(#a-green)"/>
+<text x="216" y="132" text-anchor="middle" class="m">embed</text>
+
+<!-- Box 2: OpenAIEmbeddings (green) -->
+<rect x="240" y="70" width="210" height="140" rx="9" fill="#e9f6ee" stroke="#2e7d4f" stroke-width="1.6"/>
+<text x="345" y="118" text-anchor="middle" class="h">OpenAI</text>
+<text x="345" y="138" text-anchor="middle" class="h">Embeddings</text>
+<text x="345" y="168" text-anchor="middle" class="m">text-embedding-3-small</text>
+<text x="345" y="188" text-anchor="middle" class="s">1536-dim vector per chunk</text>
+
+<!-- Arrow 2 -->
+<path d="M450,140 H493" fill="none" stroke="#2e7d4f" stroke-width="2.2" marker-end="url(#a-green)"/>
+<text x="471" y="132" text-anchor="middle" class="m">store</text>
+
+<!-- Box 3: Chroma vector store (green, cylinder top) -->
+<!-- Cylinder shape: ellipse on top + rect body -->
+<rect x="495" y="92" width="210" height="118" rx="0" fill="#e9f6ee" stroke="#2e7d4f" stroke-width="1.6"/>
+<ellipse cx="600" cy="92" rx="105" ry="18" fill="#c8ead6" stroke="#2e7d4f" stroke-width="1.6"/>
+<ellipse cx="600" cy="210" rx="105" ry="18" fill="#e9f6ee" stroke="#2e7d4f" stroke-width="1.6"/>
+<text x="600" y="142" text-anchor="middle" class="h">Chroma</text>
+<text x="600" y="162" text-anchor="middle" class="h">Vector Store</text>
+<text x="600" y="184" text-anchor="middle" class="m">Chroma.from_documents()</text>
+
+<!-- Arrow 3 -->
+<path d="M705,140 H748" fill="none" stroke="#2e7d4f" stroke-width="2.2" marker-end="url(#a-green)"/>
+<text x="726" y="132" text-anchor="middle" class="m">wrap</text>
+
+<!-- Box 4: Retriever (gray) -->
+<rect x="750" y="70" width="210" height="140" rx="9" fill="#f1f1f4" stroke="#5b6270" stroke-width="1.6"/>
+<text x="855" y="118" text-anchor="middle" class="h">Retriever</text>
+<text x="855" y="140" text-anchor="middle" class="m">as_retriever(</text>
+<text x="855" y="158" text-anchor="middle" class="m">  search_type=</text>
+<text x="855" y="175" text-anchor="middle" class="m">    "similarity",</text>
+<text x="855" y="192" text-anchor="middle" class="m">  search_kwargs={"k":3})</text>
+
+<!-- Annotation at right -->
+<rect x="980" y="80" width="260" height="130" rx="8" fill="#f8f9fb" stroke="#c8cdd6" stroke-width="1"/>
+<text x="1110" y="106" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="700" fill="#1b2733">At query time:</text>
+<text x="1110" y="126" text-anchor="middle" class="s">1. embed user question</text>
+<text x="1110" y="144" text-anchor="middle" class="s">2. cosine-similarity search</text>
+<text x="1110" y="162" text-anchor="middle" class="s">3. return top k Documents</text>
+<text x="1110" y="180" text-anchor="middle" class="s">as context for the prompt</text>
+<path d="M960,140 H978" fill="none" stroke="#5b6270" stroke-width="1.8" marker-end="url(#a-gray)"/>
+
+</svg>
