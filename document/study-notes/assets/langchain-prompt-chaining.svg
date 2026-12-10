@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 420" width="1260" height="420" role="img" aria-labelledby="t">
+<title id="t">Chaining two prompts with LangChain: the output of the first chain becomes the input of the second</title>
+<defs><marker id="a-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5b6270"/></marker><marker id="a-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d4f"/></marker></defs>
+<style>
+.h{font-family:"Segoe UI",Arial,sans-serif;font-size:17px;font-weight:700;fill:#1b2733}
+.s{font-family:"Segoe UI",Arial,sans-serif;font-size:12px;font-style:italic;fill:#1b2733}
+.m{font-family:Consolas,Menlo,monospace;font-size:12px;fill:#1b2733}
+.mb{font-family:Consolas,Menlo,monospace;font-size:13px;font-weight:700;fill:#1b2733}
+</style>
+<rect x="0" y="0" width="1260" height="420" rx="10" fill="#ffffff" stroke="#d0d7e2"/>
+<text x="630" y="34" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700" fill="#1b2733">Chaining prompts: the output of one chain feeds the next prompt</text>
+
+<!-- Row 1: stage 1 -->
+<rect x="258" y="56" width="604" height="122" rx="10" fill="none" stroke="#5b6270" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="560" y="74" text-anchor="middle" class="m">value of the dict key: destination_prompt | llm | StrOutputParser()</text>
+
+<rect x="30" y="92" width="190" height="64" rx="9" fill="#f1f1f4" stroke="#5b6270" stroke-width="1.6"/>
+<text x="125" y="120" text-anchor="middle" class="mb">{"destination":</text><text x="125" y="138" text-anchor="middle" class="mb">"Paris"}</text>
+<text x="125" y="176" text-anchor="middle" class="s">input to invoke()</text>
+
+<rect x="270" y="92" width="190" height="64" rx="9" fill="#fff3df" stroke="#b26a00" stroke-width="1.6"/>
+<text x="365" y="120" text-anchor="middle" class="h">destination_prompt</text><text x="365" y="140" text-anchor="middle" class="s">fills {destination}</text>
+
+<rect x="510" y="92" width="120" height="64" rx="9" fill="#f3eaf8" stroke="#7a3fa0" stroke-width="1.6"/>
+<text x="570" y="120" text-anchor="middle" class="h">llm</text><text x="570" y="140" text-anchor="middle" class="s">ChatOpenAI</text>
+
+<rect x="680" y="92" width="170" height="64" rx="9" fill="#eaf1fb" stroke="#2f5fa8" stroke-width="1.6"/>
+<text x="765" y="120" text-anchor="middle" class="h">StrOutputParser</text><text x="765" y="140" text-anchor="middle" class="s">message to plain string</text>
+
+<rect x="900" y="92" width="330" height="64" rx="9" fill="#e9f6ee" stroke="#2e7d4f" stroke-width="1.6"/>
+<text x="1065" y="120" text-anchor="middle" class="mb">{"activities": "1. Eiffel Tower, ..."}</text><text x="1065" y="140" text-anchor="middle" class="s">the key names the string</text>
+
+<path d="M220,124 H268" fill="none" stroke="#5b6270" stroke-width="2.2" marker-end="url(#a-gray)"/>
+<path d="M460,124 H508" fill="none" stroke="#5b6270" stroke-width="2.2" marker-end="url(#a-gray)"/>
+<path d="M630,124 H678" fill="none" stroke="#5b6270" stroke-width="2.2" marker-end="url(#a-gray)"/>
+<path d="M850,124 H898" fill="none" stroke="#5b6270" stroke-width="2.2" marker-end="url(#a-gray)"/>
+
+<!-- Hand-off -->
+<path d="M1065,156 V236 H365 V288" fill="none" stroke="#2e7d4f" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#a-green)"/>
+<text x="715" y="228" text-anchor="middle" class="m">the dict is piped into activities_prompt</text>
+<text x="715" y="262" text-anchor="middle" class="m">key "activities" fills {activities}</text>
+
+<!-- Row 2: stage 2 -->
+<rect x="270" y="292" width="190" height="64" rx="9" fill="#fff3df" stroke="#b26a00" stroke-width="1.6"/>
+<text x="365" y="320" text-anchor="middle" class="h">activities_prompt</text><text x="365" y="340" text-anchor="middle" class="s">fills {activities}</text>
+
+<rect x="510" y="292" width="120" height="64" rx="9" fill="#f3eaf8" stroke="#7a3fa0" stroke-width="1.6"/>
+<text x="570" y="320" text-anchor="middle" class="h">llm</text><text x="570" y="340" text-anchor="middle" class="s">ChatOpenAI</text>
+
+<rect x="680" y="292" width="170" height="64" rx="9" fill="#eaf1fb" stroke="#2f5fa8" stroke-width="1.6"/>
+<text x="765" y="320" text-anchor="middle" class="h">StrOutputParser</text><text x="765" y="340" text-anchor="middle" class="s">message to plain string</text>
+
+<rect x="900" y="292" width="330" height="64" rx="9" fill="#f1f1f4" stroke="#5b6270" stroke-width="1.6"/>
+<text x="1065" y="320" text-anchor="middle" class="h">One-day itinerary</text><text x="1065" y="340" text-anchor="middle" class="s">final string returned by seq_chain.invoke()</text>
+
+<path d="M460,324 H508" fill="none" stroke="#5b6270" stroke-width="2.2" marker-end="url(#a-gray)"/>
+<path d="M630,324 H678" fill="none" stroke="#5b6270" stroke-width="2.2" marker-end="url(#a-gray)"/>
+<path d="M850,324 H898" fill="none" stroke="#5b6270" stroke-width="2.2" marker-end="url(#a-gray)"/>
+
+<rect x="30" y="292" width="190" height="64" rx="9" fill="#ffffff" stroke="#5b6270" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="125" y="318" text-anchor="middle" class="s">The key name must match</text><text x="125" y="336" text-anchor="middle" class="s">the next prompt's variable</text>
+<path d="M220,324 H268" fill="none" stroke="#5b6270" stroke-width="1.4" stroke-dasharray="4 3"/>
+
+<text x="630" y="396" text-anchor="middle" class="m">seq_chain = {"activities": chain_1} | activities_prompt | llm | StrOutputParser()</text>
+</svg>

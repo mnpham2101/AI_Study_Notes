@@ -25,7 +25,7 @@ References:
 
 This is the workflow from the OpenAI embeddings notes.
 
-![Basic embeddings workflow: documents and the query go through the embeddings model, the embeddings are compared by similarity, and the result is returned](images/basic-embeddings-flow.svg)
+![Basic embeddings workflow: documents and the query go through the embeddings model, the embeddings are compared by similarity, and the result is returned](../images/basic-embeddings-flow.svg)
 
 1. **Documents** are sent to the **embeddings model**, which returns one vector per text.
 2. The **query** goes through the same model and becomes a vector.
@@ -46,7 +46,7 @@ This works for a handful of texts. It has limits:
 
 A vector database fixes these limits. You embed the documents **once**, store them, and then run many queries against the stored data.
 
-![Workflow with a vector database: documents are embedded and stored in the vector database, the application sends a query, and the database returns the nearest items](images/vector-database-flow.svg)
+![Workflow with a vector database: documents are embedded and stored in the vector database, the application sends a query, and the database returns the nearest items](../images/vector-database-flow.svg)
 
 What the database adds:
 

@@ -376,7 +376,7 @@ The steps:
 2. Create the embeddings with a reusable function.
 3. Find the closest results.
 
-![Semantic search process flow: create input text, create embeddings, find the closest results](images/semantic-search-flow.svg)
+![Semantic search process flow: create input text, create embeddings, find the closest results](../images/semantic-search-flow.svg)
 
 ### 3.1 Create the input text
 
@@ -538,7 +538,7 @@ The steps:
 3. Combine the history vectors into one vector with the mean.
 4. Find the closest candidates.
 
-![Recommendation system process flow: create input text, create embeddings, combine the history into one vector, find the closest results](images/recommendation-flow.svg)
+![Recommendation system process flow: create input text, create embeddings, combine the history into one vector, find the closest results](../images/recommendation-flow.svg)
 
 ### 4.1 Create the input text with the user history
 
@@ -655,7 +655,7 @@ The steps:
 3. Find the closest class for each item.
 4. Map the index to a label.
 
-![Classification process flow: create input text, create embeddings, find the closest class for each item, map the index to a label](images/classification-flow.svg)
+![Classification process flow: create input text, create embeddings, find the closest class for each item, map the index to a label](../images/classification-flow.svg)
 
 ### 5.1 Create the input text
 
@@ -719,7 +719,7 @@ Classification needs only the **best** match, not a list. This step has two part
 
 The diagram shows how the data objects from steps 1 and 2 are converted and where they end up as inputs of `find_closest()`.
 
-![Step 3 data flow: class_descriptions and article_texts are converted to embeddings by the same embedding model, and class_response_dict and item_vectors become the inputs of find_closest](images/classification-step3-dataflow.svg)
+![Step 3 data flow: class_descriptions and article_texts are converted to embeddings by the same embedding model, and class_response_dict and item_vectors become the inputs of find_closest](../images/classification-step3-dataflow.svg)
 
 How to read the diagram:
 

@@ -1,0 +1,607 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2300 2520" font-family="'Segoe UI',system-ui,sans-serif">
+<defs>
+<style><![CDATA[
+.box{cursor:pointer;transition:filter .2s,transform .15s}
+.box:hover{filter:drop-shadow(0 4px 10px rgba(0,0,0,.18));transform:translateY(-1px)}
+.fbox{pointer-events:none}
+.fbox .bg{fill:#fafafa;stroke:#9e9e9e;stroke-width:1.5;stroke-dasharray:6 3}
+.l1 .bg{fill:#e8f5e9;stroke:#43a047;stroke-width:1.8}
+.l2 .bg{fill:#e3f2fd;stroke:#1e88e5;stroke-width:1.8}
+.l2c .bg{fill:#e1f5fe;stroke:#0288d1;stroke-width:1.8}
+.l2e .bg{fill:#fff3e0;stroke:#ef6c00;stroke-width:1.8}
+.l3 .bg{fill:#f3e5f5;stroke:#8e24aa;stroke-width:1.8}
+.l3c .bg{fill:#ede7f6;stroke:#5e35b1;stroke-width:1.8}
+.l3e .bg{fill:#fbe9e7;stroke:#d84315;stroke-width:1.8}
+.goal .bg{fill:#fff8e1;stroke:#f9a825;stroke-width:2.5}
+.cb{fill:white;stroke:#aaa;stroke-width:1.3;cursor:pointer}
+.ck{display:none;stroke:white;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+[data-checked="true"] .cb{fill:#43a047;stroke:#388e3c}
+[data-checked="true"] .ck{display:inline}
+.title{font-size:17px;font-weight:700;fill:#212121}
+.sub{font-size:14px;fill:#444}
+.sh{font-size:19px;font-weight:700;fill:white}
+.lt{font-size:14px;font-weight:700;letter-spacing:1.5px;fill:#666}
+.ft{font-size:14.5px;font-weight:700;fill:#424242}
+.fs{font-size:12.5px;fill:#555}
+.fp-head{font-size:14.5px;font-weight:700;letter-spacing:.8px}
+.fp-group{font-size:13.5px;font-weight:600;fill:#555}
+.fp-item{font-size:13.5px;fill:#333}
+]]></style>
+<marker id="arr" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto"><path d="M0,0 L10,3.5 L0,7Z" fill="#bbb"/></marker>
+</defs>
+
+<!-- ===== TITLE ===== -->
+<text x="850" y="38" text-anchor="middle" font-size="24" font-weight="700" fill="#333">AI Study Roadmap</text>
+
+<!-- ===== LEGEND ===== -->
+<rect x="1250" y="6" width="400" height="55" rx="6" fill="white" stroke="#e0e0e0"/>
+<rect x="1268" y="17" width="18" height="12" rx="2" fill="none" stroke="#9e9e9e" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="1292" y="28" font-size="10.5" fill="#666">Prerequisite</text>
+<rect x="1365" y="18" width="12" height="12" rx="2" fill="#43a047"/>
+<polyline points="1368,24 1371,28 1375,21" stroke="white" stroke-width="1.5" fill="none"/>
+<text x="1383" y="28" font-size="10.5" fill="#666">Completed</text>
+<rect x="1455" y="18" width="12" height="12" rx="2" fill="white" stroke="#aaa" stroke-width="1"/>
+<text x="1473" y="28" font-size="10.5" fill="#666">To learn</text>
+<text x="1268" y="49" font-size="9.5" fill="#999" font-style="italic">Click any box to toggle · State saved in browser</text>
+
+<!-- ===== FOUNDATION (dashed) ===== -->
+<text x="850" y="78" text-anchor="middle" font-size="13" fill="#888" font-style="italic">Prerequisites — Strong Foundation Assumed</text>
+
+<g class="fbox"><rect class="bg" x="70" y="92" width="296" height="55" rx="6"/>
+<text class="ft" x="82" y="113">OOP &amp; Design Patterns</text>
+<text class="fs" x="82" y="131">C++, SOLID, Gang of Four</text></g>
+
+<g class="fbox"><rect class="bg" x="386" y="92" width="296" height="55" rx="6"/>
+<text class="ft" x="398" y="113">Statistics &amp; Probability</text>
+<text class="fs" x="398" y="131">Distributions, Bayes, Hypothesis</text></g>
+
+<g class="fbox"><rect class="bg" x="702" y="92" width="296" height="55" rx="6"/>
+<text class="ft" x="714" y="113">Linear Algebra</text>
+<text class="fs" x="714" y="131">Matrix ops, Eigenvalues, SVD, PCA</text></g>
+
+<g class="fbox"><rect class="bg" x="1018" y="92" width="296" height="55" rx="6"/>
+<text class="ft" x="1030" y="113">Calculus &amp; Optimization</text>
+<text class="fs" x="1030" y="131">Gradient descent, Backpropagation</text></g>
+
+<g class="fbox"><rect class="bg" x="1334" y="92" width="296" height="55" rx="6"/>
+<text class="ft" x="1346" y="113">Data Structures &amp; Algo</text>
+<text class="fs" x="1346" y="131">Complexity, Graphs, Trees, Hash</text></g>
+
+<!-- Arrow -->
+<line x1="850" y1="158" x2="850" y2="178" stroke="#bbb" stroke-width="2" marker-end="url(#arr)"/>
+
+<!-- ===== LEVEL 1 HEADER ===== -->
+<rect x="50" y="183" width="1600" height="36" rx="6" fill="#2e7d32"/>
+<text x="850" y="207" text-anchor="middle" class="sh">LEVEL 1 — Core AI Fundamentals</text>
+
+<!-- Lvl1 Row 1 -->
+<g class="box l1" id="l1-1" data-checked="true" onclick="toggle(this)">
+<rect class="bg" x="60" y="232" width="380" height="125" rx="8"/>
+<rect class="cb" x="416" y="240" width="14" height="14" rx="2"/>
+<polyline class="ck" points="419,247 422,251 427,243"/>
+<text class="title" x="74" y="256">Python for AI</text>
+<text class="sub" x="74" y="278">
+<tspan x="74" dy="0">· Virtual envs (venv, pip, uv)</tspan>
+<tspan x="74" dy="19">· NumPy, Pandas basics</tspan>
+<tspan x="74" dy="19">· API client patterns (requests)</tspan>
+<tspan x="74" dy="19">· Async programming</tspan>
+</text></g>
+
+<g class="box l1" id="l1-2" data-checked="true" onclick="toggle(this)">
+<rect class="bg" x="460" y="232" width="380" height="125" rx="8"/>
+<rect class="cb" x="816" y="240" width="14" height="14" rx="2"/>
+<polyline class="ck" points="819,247 822,251 827,243"/>
+<text class="title" x="474" y="256">OpenAI Chat API</text>
+<text class="sub" x="474" y="278">
+<tspan x="474" dy="0">· Chat Completions &amp; message roles</tspan>
+<tspan x="474" dy="19">· Structured output &amp; JSON mode</tspan>
+<tspan x="474" dy="19">· Function calling &amp; tool use</tspan>
+<tspan x="474" dy="19">· Batch API · Rate limits · Errors</tspan>
+</text></g>
+
+<g class="box l1" id="l1-3" data-checked="true" onclick="toggle(this)">
+<rect class="bg" x="860" y="232" width="380" height="125" rx="8"/>
+<rect class="cb" x="1216" y="240" width="14" height="14" rx="2"/>
+<polyline class="ck" points="1219,247 1222,251 1227,243"/>
+<text class="title" x="874" y="256">Embeddings &amp; Similarity</text>
+<text class="sub" x="874" y="278">
+<tspan x="874" dy="0">· OpenAI embedding models</tspan>
+<tspan x="874" dy="19">· Cosine similarity · t-SNE viz</tspan>
+<tspan x="874" dy="19">· Semantic search &amp; recommendation</tspan>
+<tspan x="874" dy="19">· Text classification via embeddings</tspan>
+</text></g>
+
+<g class="box l1" id="l1-4" data-checked="true" onclick="toggle(this)">
+<rect class="bg" x="1260" y="232" width="380" height="125" rx="8"/>
+<rect class="cb" x="1616" y="240" width="14" height="14" rx="2"/>
+<polyline class="ck" points="1619,247 1622,251 1627,243"/>
+<text class="title" x="1274" y="256">Vector Databases</text>
+<text class="sub" x="1274" y="278">
+<tspan x="1274" dy="0">· ChromaDB (local collections)</tspan>
+<tspan x="1274" dy="19">· Pinecone (cloud indexes)</tspan>
+<tspan x="1274" dy="19">· Metadata filtering &amp; batch ops</tspan>
+<tspan x="1274" dy="19">· RAG integration patterns</tspan>
+</text></g>
+
+<!-- Lvl1 Row 2 -->
+<g class="box l1" id="l1-5" data-checked="true" onclick="toggle(this)">
+<rect class="bg" x="60" y="372" width="380" height="125" rx="8"/>
+<rect class="cb" x="416" y="380" width="14" height="14" rx="2"/>
+<polyline class="ck" points="419,387 422,391 427,383"/>
+<text class="title" x="74" y="396">Hugging Face Ecosystem</text>
+<text class="sub" x="74" y="418">
+<tspan x="74" dy="0">· Hub: models, datasets, spaces</tspan>
+<tspan x="74" dy="19">· Transformers &amp; pipelines</tspan>
+<tspan x="74" dy="19">· Text gen, summarize, classify</tspan>
+<tspan x="74" dy="19">· QA, zero-shot · Tokenizers</tspan>
+</text></g>
+
+<g class="box l1" id="l1-6" data-checked="true" onclick="toggle(this)">
+<rect class="bg" x="460" y="372" width="380" height="125" rx="8"/>
+<rect class="cb" x="816" y="380" width="14" height="14" rx="2"/>
+<polyline class="ck" points="819,387 822,391 827,383"/>
+<text class="title" x="474" y="396">Local LLM</text>
+<text class="sub" x="474" y="418">
+<tspan x="474" dy="0">· Llama 3 models (GGUF format)</tspan>
+<tspan x="474" dy="19">· llama-cpp-python bindings</tspan>
+<tspan x="474" dy="19">· Text &amp; chat completion</tspan>
+<tspan x="474" dy="19">· JSON / structured output mode</tspan>
+</text></g>
+
+<g class="box l1" id="l1-7" data-checked="true" onclick="toggle(this)">
+<rect class="bg" x="860" y="372" width="380" height="125" rx="8"/>
+<rect class="cb" x="1216" y="380" width="14" height="14" rx="2"/>
+<polyline class="ck" points="1219,387 1222,391 1227,383"/>
+<text class="title" x="874" y="396">LangChain Basics</text>
+<text class="sub" x="874" y="418">
+<tspan x="874" dy="0">· Prompt templates &amp; variables</tspan>
+<tspan x="874" dy="19">· Chains &amp; prompt chaining</tspan>
+<tspan x="874" dy="19">· LLM &amp; HuggingFace integration</tspan>
+<tspan x="874" dy="19">· Output parsers</tspan>
+</text></g>
+
+<g class="box l1" id="l1-8" data-checked="true" onclick="toggle(this)">
+<rect class="bg" x="1260" y="372" width="380" height="125" rx="8"/>
+<rect class="cb" x="1616" y="380" width="14" height="14" rx="2"/>
+<polyline class="ck" points="1619,387 1622,391 1627,383"/>
+<text class="title" x="1274" y="396">Basic RAG Pipeline</text>
+<text class="sub" x="1274" y="418">
+<tspan x="1274" dy="0">· Document → Embed → Store</tspan>
+<tspan x="1274" dy="19">· Query → Retrieve → Generate</tspan>
+<tspan x="1274" dy="19">· Context window management</tspan>
+<tspan x="1274" dy="19">· Chunking &amp; overlap strategies</tspan>
+</text></g>
+
+<!-- Arrow -->
+<line x1="850" y1="510" x2="850" y2="530" stroke="#bbb" stroke-width="2" marker-end="url(#arr)"/>
+
+<!-- ===== LEVEL 2 HEADER ===== -->
+<rect x="50" y="535" width="1600" height="36" rx="6" fill="#1565c0"/>
+<text x="850" y="559" text-anchor="middle" class="sh">LEVEL 2 — Production AI Engineering</text>
+
+<!-- Lvl2 Common Row 1 -->
+<g class="box l2" id="l2-1" data-checked="false" onclick="toggle(this)">
+<rect class="bg" x="60" y="586" width="510" height="145" rx="8"/>
+<rect class="cb" x="546" y="594" width="14" height="14" rx="2"/>
+<polyline class="ck" points="549,601 552,605 557,597"/>
+<text class="title" x="74" y="610">Harness Architecture &amp; Agents</text>
+<text class="sub" x="74" y="632">
+<tspan x="74" dy="0">· 5-layer harness architecture pattern</tspan>
+<tspan x="74" dy="19">· LangChain agents &amp; tool calling</tspan>
+<tspan x="74" dy="19">· Patterns: subagent, handoff, skill, router</tspan>
+<tspan x="74" dy="19">· Agent cost &amp; ROI estimation</tspan>
+</text></g>
+
+<g class="box l2" id="l2-2" data-checked="false" onclick="toggle(this)">
+<rect class="bg" x="595" y="586" width="510" height="145" rx="8"/>
+<rect class="cb" x="1081" y="594" width="14" height="14" rx="2"/>
+<polyline class="ck" points="1084,601 1087,605 1092,597"/>
+<text class="title" x="609" y="610">Advanced RAG &amp; Evaluation</text>
+<text class="sub" x="609" y="632">
+<tspan x="609" dy="0">· RAGAS evaluation framework</tspan>
+<tspan x="609" dy="19">· Modular RAG · Multi-modal RAG</tspan>
+<tspan x="609" dy="19">· Semantic &amp; hierarchical chunking</tspan>
+<tspan x="609" dy="19">· Re-ranking · Citation &amp; source tracking</tspan>
+</text></g>
+
+<g class="box l2" id="l2-3" data-checked="false" onclick="toggle(this)">
+<rect class="bg" x="1130" y="586" width="510" height="145" rx="8"/>
+<rect class="cb" x="1616" y="594" width="14" height="14" rx="2"/>
+<polyline class="ck" points="1619,601 1622,605 1627,597"/>
+<text class="title" x="1144" y="610">MCP &amp; LangGraph</text>
+<text class="sub" x="1144" y="632">
+<tspan x="1144" dy="0">· FastMCP server implementation</tspan>
+<tspan x="1144" dy="19">· LangChain MCP Adapter</tspan>
+<tspan x="1144" dy="19">· LangGraph: state, edges, subgraphs</tspan>
+<tspan x="1144" dy="19">· Short &amp; long-term memory stores</tspan>
+</text></g>
+
+<!-- Lvl2 Common Row 2 -->
+<g class="box l2" id="l2-4" data-checked="false" onclick="toggle(this)">
+<rect class="bg" x="60" y="746" width="510" height="145" rx="8"/>
+<rect class="cb" x="546" y="754" width="14" height="14" rx="2"/>
+<polyline class="ck" points="549,761 552,765 557,757"/>
+<text class="title" x="74" y="770">Guardrails &amp; Context Control</text>
+<text class="sub" x="74" y="792">
+<tspan x="74" dy="0">· Input validation &amp; prompt injection defense</tspan>
+<tspan x="74" dy="19">· Output scope enforcement &amp; filtering</tspan>
+<tspan x="74" dy="19">· "Answer from knowledge only" patterns</tspan>
+<tspan x="74" dy="19">· Hallucination detection · "I don't know"</tspan>
+</text></g>
+
+<g class="box l2" id="l2-5" data-checked="false" onclick="toggle(this)">
+<rect class="bg" x="595" y="746" width="510" height="145" rx="8"/>
+<rect class="cb" x="1081" y="754" width="14" height="14" rx="2"/>
+<polyline class="ck" points="1084,761 1087,765 1092,757"/>
+<text class="title" x="609" y="770">Token Mgmt &amp; Multi-Model</text>
+<text class="sub" x="609" y="792">
+<tspan x="609" dy="0">· Token budgeting &amp; context compression</tspan>
+<tspan x="609" dy="19">· Semantic caching strategies</tspan>
+<tspan x="609" dy="19">· Model routing per capability (specialist)</tspan>
+<tspan x="609" dy="19">· Multi-model ensemble &amp; fallback chains</tspan>
+</text></g>
+
+<g class="box l2" id="l2-6" data-checked="false" onclick="toggle(this)">
+<rect class="bg" x="1130" y="746" width="510" height="145" rx="8"/>
+<rect class="cb" x="1616" y="754" width="14" height="14" rx="2"/>
+<polyline class="ck" points="1619,761 1622,765 1627,757"/>
+<text class="title" x="1144" y="770">Governance, Security &amp; Eval</text>
+<text class="sub" x="1144" y="792">
+<tspan x="1144" dy="0">· OWASP Top 10 for LLM apps</tspan>
+<tspan x="1144" dy="19">· AI Risk Management Framework</tspan>
+<tspan x="1144" dy="19">· Human-in-the-loop patterns</tspan>
+<tspan x="1144" dy="19">· LangSmith · DeepEval · Responsible AI</tspan>
+</text></g>
+
+<!-- Lvl2 Common Row 3 -->
+<g class="box l2" id="l2-7" data-checked="false" onclick="toggle(this)">
+<rect class="bg" x="60" y="906" width="510" height="145" rx="8"/>
+<rect class="cb" x="546" y="914" width="14" height="14" rx="2"/>
+<polyline class="ck" points="549,921 552,925 557,917"/>
+<text class="title" x="74" y="930">Reasoning &amp; Structured Thinking</text>
+<text class="sub" x="74" y="952">
+<tspan x="74" dy="0">· Chain-of-thought &amp; step display</tspan>
+<tspan x="74" dy="19">· ReAct pattern (Reason + Act)</tspan>
+<tspan x="74" dy="19">· Style &amp; structure-aware generation</tspan>
+<tspan x="74" dy="19">· Knowledge synthesis from context</tspan>
+</text></g>
+
+<g class="box l2" id="l2-8" data-checked="false" onclick="toggle(this)">
+<rect class="bg" x="595" y="906" width="510" height="145" rx="8"/>
+<rect class="cb" x="1081" y="914" width="14" height="14" rx="2"/>
+<polyline class="ck" points="1084,921 1087,925 1092,917"/>
+<text class="title" x="609" y="930">Tool Creation &amp; Data Formats</text>
+<text class="sub" x="609" y="952">
+<tspan x="609" dy="0">· Python function &amp; REST API tools</tspan>
+<tspan x="609" dy="19">· PDF, DOCX, Excel, HTML readers</tspan>
+<tspan x="609" dy="19">· Image generation &amp; understanding</tspan>
+<tspan x="609" dy="19">· OCR · Metadata · Search tools</tspan>
+</text></g>
+
+<g class="box l2" id="l2-9" data-checked="false" onclick="toggle(this)">
+<rect class="bg" x="1130" y="906" width="510" height="145" rx="8"/>
+<rect class="cb" x="1616" y="914" width="14" height="14" rx="2"/>
+<polyline class="ck" points="1619,921 1622,925 1627,917"/>
+<text class="title" x="1144" y="930">Context Engineering</text>
+<text class="sub" x="1144" y="952">
+<tspan x="1144" dy="0">· System prompt design patterns</tspan>
+<tspan x="1144" dy="19">· Dynamic context assembly</tspan>
+<tspan x="1144" dy="19">· RAG tuning &amp; prompt construction</tspan>
+<tspan x="1144" dy="19">· Token-efficiency remediation</tspan>
+</text></g>
+
+<!-- Lvl2 Lane Backgrounds -->
+<rect x="55" y="1072" width="780" height="445" rx="8" fill="#e3f2fd" opacity=".2"/>
+<rect x="865" y="1072" width="780" height="445" rx="8" fill="#fff3e0" opacity=".2"/>
+<line x1="850" y1="1080" x2="850" y2="1509" stroke="#ccc" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="445" y="1092" text-anchor="middle" class="lt">CLOUD / ENTERPRISE</text>
+<text x="1255" y="1092" text-anchor="middle" class="lt">EMBEDDED / EDGE</text>
+
+<!-- Lvl2 Lane Row 1 -->
+<g class="box l2c" id="l2-c1" data-checked="false" onclick="toggle(this)">
+<rect class="bg" x="60" y="1107" width="770" height="125" rx="8"/>
+<rect class="cb" x="806" y="1115" width="14" height="14" rx="2"/>
+<polyline class="ck" points="809,1122 812,1126 817,1118"/>
+<text class="title" x="74" y="1131">Cloud LLM Services</text>
+<text class="sub" x="74" y="1153">
+<tspan x="74" dy="0">· OpenAI &amp; Azure OpenAI API</tspan>
+<tspan x="74" dy="19">· Claude API (Anthropic) · Gemini API</tspan>
+<tspan x="74" dy="19">· API key management &amp; rotation</tspan>
+<tspan x="74" dy="19">· Endpoint routing &amp; fallback</tspan>
+</text></g>
+
+<g class="box l2e" id="l2-e1" data-checked="false" onclick="toggle(this)">
+<rect class="bg" x="870" y="1107" width="770" height="125" rx="8"/>
+<rect class="cb" x="1616" y="1115" width="14" height="14" rx="2"/>
+<polyline class="ck" points="1619,1122 1622,1126 1627,1118"/>
+<text class="title" x="884" y="1131">Model Optimization</text>
+<text class="sub" x="884" y="1153">
+<tspan x="884" dy="0">· ONNX Runtime conversion</tspan>
+<tspan x="884" dy="19">· TensorRT &amp; TFLite / TF Micro</tspan>
+<tspan x="884" dy="19">· Model pruning &amp; knowledge distillation</tspan>
+<tspan x="884" dy="19">· Inference graph optimization</tspan>
+</text></g>
+
+<!-- Lvl2 Lane Row 2 -->
+<g class="box l2c" id="l2-c2" data-checked="false" onclick="toggle(this)">
+<rect class="bg" x="60" y="1247" width="770" height="125" rx="8"/>
+<rect class="cb" x="806" y="1255" width="14" height="14" rx="2"/>
+<polyline class="ck" points="809,1262 812,1266 817,1258"/>
+<text class="title" x="74" y="1271">Backend Service Architecture</text>
+<text class="sub" x="74" y="1293">
+<tspan x="74" dy="0">· FastAPI &amp; async Python services</tspan>
+<tspan x="74" dy="19">· WebSocket streaming · Queue processing</tspan>
+<tspan x="74" dy="19">· Database integration &amp; caching layers</tspan>
+<tspan x="74" dy="19">· Authentication &amp; RBAC</tspan>
+</text></g>
+
+<g class="box l2e" id="l2-e2" data-checked="false" onclick="toggle(this)">
+<rect class="bg" x="870" y="1247" width="770" height="125" rx="8"/>
+<rect class="cb" x="1616" y="1255" width="14" height="14" rx="2"/>
+<polyline class="ck" points="1619,1262 1622,1266 1627,1258"/>
+<text class="title" x="884" y="1271">Quantization</text>
+<text class="sub" x="884" y="1293">
+<tspan x="884" dy="0">· INT8 / INT4 quantization techniques</tspan>
+<tspan x="884" dy="19">· QLoRA / GPTQ / AWQ methods</tspan>
+<tspan x="884" dy="19">· Calibration &amp; accuracy trade-offs</tspan>
+<tspan x="884" dy="19">· Memory footprint reduction</tspan>
+</text></g>
+
+<!-- Lvl2 Lane Row 3 (embedded only) -->
+<g class="box l2e" id="l2-e3" data-checked="false" onclick="toggle(this)">
+<rect class="bg" x="870" y="1387" width="770" height="125" rx="8"/>
+<rect class="cb" x="1616" y="1395" width="14" height="14" rx="2"/>
+<polyline class="ck" points="1619,1402 1622,1406 1627,1398"/>
+<text class="title" x="884" y="1411">Edge Hardware Platforms</text>
+<text class="sub" x="884" y="1433">
+<tspan x="884" dy="0">· NVIDIA Jetson (Nano, Orin)</tspan>
+<tspan x="884" dy="19">· Raspberry Pi + NPU HAT</tspan>
+<tspan x="884" dy="19">· STM32 / NXP microcontrollers</tspan>
+<tspan x="884" dy="19">· ESP32-S3 (keyword detection)</tspan>
+</text></g>
+
+<!-- Arrow -->
+<line x1="850" y1="1527" x2="850" y2="1547" stroke="#bbb" stroke-width="2" marker-end="url(#arr)"/>
+
+<!-- ===== LEVEL 3 HEADER ===== -->
+<rect x="50" y="1552" width="1600" height="36" rx="6" fill="#6a1b9a"/>
+<text x="850" y="1576" text-anchor="middle" class="sh">LEVEL 3 — Scale &amp; Specialization</text>
+
+<!-- Lvl3 Common Row 1 -->
+<g class="box l3" id="l3-1" data-checked="false" onclick="toggle(this)">
+<rect class="bg" x="60" y="1603" width="510" height="145" rx="8"/>
+<rect class="cb" x="546" y="1611" width="14" height="14" rx="2"/>
+<polyline class="ck" points="549,1618 552,1622 557,1614"/>
+<text class="title" x="74" y="1627">Multi-Agent Orchestration</text>
+<text class="sub" x="74" y="1649">
+<tspan x="74" dy="0">· Parallelization &amp; orchestrator-worker</tspan>
+<tspan x="74" dy="19">· Evaluator-optimizer pattern</tspan>
+<tspan x="74" dy="19">· Planner-executor-verifier loop</tspan>
+<tspan x="74" dy="19">· A2A protocol · Multi-agent comms</tspan>
+</text></g>
+
+<g class="box l3" id="l3-2" data-checked="false" onclick="toggle(this)">
+<rect class="bg" x="595" y="1603" width="510" height="145" rx="8"/>
+<rect class="cb" x="1081" y="1611" width="14" height="14" rx="2"/>
+<polyline class="ck" points="1084,1618 1087,1622 1092,1614"/>
+<text class="title" x="609" y="1627">Deep Agents &amp; Advanced Reasoning</text>
+<text class="sub" x="609" y="1649">
+<tspan x="609" dy="0">· Planning tool &amp; virtual filesystem</tspan>
+<tspan x="609" dy="19">· Tree of Thoughts &amp; self-reflection</tspan>
+<tspan x="609" dy="19">· Design generation from knowledge</tspan>
+<tspan x="609" dy="19">· LangChain vs LangGraph vs Deep Agents</tspan>
+</text></g>
+
+<g class="box l3" id="l3-3" data-checked="false" onclick="toggle(this)">
+<rect class="bg" x="1130" y="1603" width="510" height="145" rx="8"/>
+<rect class="cb" x="1616" y="1611" width="14" height="14" rx="2"/>
+<polyline class="ck" points="1619,1618 1622,1622 1627,1614"/>
+<text class="title" x="1144" y="1627">Fine-Tuning &amp; Adaptation</text>
+<text class="sub" x="1144" y="1649">
+<tspan x="1144" dy="0">· LoRA / QLoRA training</tspan>
+<tspan x="1144" dy="19">· Instruction tuning &amp; domain datasets</tspan>
+<tspan x="1144" dy="19">· RAG vs fine-tune decision matrix</tspan>
+<tspan x="1144" dy="19">· Specialist model per capability</tspan>
+</text></g>
+
+<!-- Lvl3 Lane Backgrounds -->
+<rect x="55" y="1769" width="780" height="590" rx="8" fill="#ede7f6" opacity=".2"/>
+<rect x="865" y="1769" width="780" height="590" rx="8" fill="#fbe9e7" opacity=".2"/>
+<line x1="850" y1="1777" x2="850" y2="2351" stroke="#ccc" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="445" y="1790" text-anchor="middle" class="lt">CLOUD / ENTERPRISE</text>
+<text x="1255" y="1790" text-anchor="middle" class="lt">EMBEDDED / EDGE</text>
+
+<!-- Lvl3 Lane Row 1 -->
+<g class="box l3c" id="l3-c1" data-checked="false" onclick="toggle(this)">
+<rect class="bg" x="60" y="1805" width="770" height="125" rx="8"/>
+<rect class="cb" x="806" y="1813" width="14" height="14" rx="2"/>
+<polyline class="ck" points="809,1820 812,1824 817,1816"/>
+<text class="title" x="74" y="1829">Production Deployment</text>
+<text class="sub" x="74" y="1851">
+<tspan x="74" dy="0">· Docker &amp; Kubernetes orchestration</tspan>
+<tspan x="74" dy="19">· CI/CD for ML pipelines</tspan>
+<tspan x="74" dy="19">· Blue-green / canary releases</tspan>
+<tspan x="74" dy="19">· Infrastructure as code</tspan>
+</text></g>
+
+<g class="box l3e" id="l3-e1" data-checked="false" onclick="toggle(this)">
+<rect class="bg" x="870" y="1805" width="770" height="125" rx="8"/>
+<rect class="cb" x="1616" y="1813" width="14" height="14" rx="2"/>
+<polyline class="ck" points="1619,1820 1622,1824 1627,1816"/>
+<text class="title" x="884" y="1829">Autonomous Systems</text>
+<text class="sub" x="884" y="1851">
+<tspan x="884" dy="0">· Decision loop architecture</tspan>
+<tspan x="884" dy="19">· Safety constraints &amp; fallback logic</tspan>
+<tspan x="884" dy="19">· Sensor fusion (camera, LiDAR, IMU)</tspan>
+<tspan x="884" dy="19">· Real-time inference scheduling</tspan>
+</text></g>
+
+<!-- Lvl3 Lane Row 2 -->
+<g class="box l3c" id="l3-c2" data-checked="false" onclick="toggle(this)">
+<rect class="bg" x="60" y="1945" width="770" height="125" rx="8"/>
+<rect class="cb" x="806" y="1953" width="14" height="14" rx="2"/>
+<polyline class="ck" points="809,1960 812,1964 817,1956"/>
+<text class="title" x="74" y="1969">Latency &amp; Performance</text>
+<text class="sub" x="74" y="1991">
+<tspan x="74" dy="0">· SSE &amp; WebSocket streaming</tspan>
+<tspan x="74" dy="19">· Connection pooling &amp; async patterns</tspan>
+<tspan x="74" dy="19">· Semantic caching layers</tspan>
+<tspan x="74" dy="19">· Model serving: vLLM, TGI · Load balancing</tspan>
+</text></g>
+
+<g class="box l3e" id="l3-e2" data-checked="false" onclick="toggle(this)">
+<rect class="bg" x="870" y="1945" width="770" height="125" rx="8"/>
+<rect class="cb" x="1616" y="1953" width="14" height="14" rx="2"/>
+<polyline class="ck" points="1619,1960 1622,1964 1627,1956"/>
+<text class="title" x="884" y="1969">RTOS &amp; System Integration</text>
+<text class="sub" x="884" y="1991">
+<tspan x="884" dy="0">· FreeRTOS / Zephyr RTOS</tspan>
+<tspan x="884" dy="19">· Firmware ML pipeline</tspan>
+<tspan x="884" dy="19">· OTA model updates</tspan>
+<tspan x="884" dy="19">· Power &amp; thermal management</tspan>
+</text></g>
+
+<!-- Lvl3 Lane Row 3 -->
+<g class="box l3c" id="l3-c3" data-checked="false" onclick="toggle(this)">
+<rect class="bg" x="60" y="2085" width="770" height="125" rx="8"/>
+<rect class="cb" x="806" y="2093" width="14" height="14" rx="2"/>
+<polyline class="ck" points="809,2100 812,2104 817,2096"/>
+<text class="title" x="74" y="2109">Monitoring &amp; Observability</text>
+<text class="sub" x="74" y="2131">
+<tspan x="74" dy="0">· Latency, throughput, error metrics</tspan>
+<tspan x="74" dy="19">· Distributed tracing &amp; alerts</tspan>
+<tspan x="74" dy="19">· SLA management &amp; cost dashboards</tspan>
+<tspan x="74" dy="19">· AIOps &amp; PromptOps observability</tspan>
+</text></g>
+
+<g class="box l3e" id="l3-e3" data-checked="false" onclick="toggle(this)">
+<rect class="bg" x="870" y="2085" width="770" height="125" rx="8"/>
+<rect class="cb" x="1616" y="2093" width="14" height="14" rx="2"/>
+<polyline class="ck" points="1619,2100 1622,2104 1627,2096"/>
+<text class="title" x="884" y="2109">Edge-Cloud Hybrid</text>
+<text class="sub" x="884" y="2131">
+<tspan x="884" dy="0">· Edge-first with cloud fallback</tspan>
+<tspan x="884" dy="19">· Model synchronization &amp; versioning</tspan>
+<tspan x="884" dy="19">· Federated learning basics</tspan>
+<tspan x="884" dy="19">· Bandwidth-aware inference routing</tspan>
+</text></g>
+
+<!-- Lvl3 Lane Row 4 (cloud only) -->
+<g class="box l3c" id="l3-c4" data-checked="false" onclick="toggle(this)">
+<rect class="bg" x="60" y="2225" width="770" height="125" rx="8"/>
+<rect class="cb" x="806" y="2233" width="14" height="14" rx="2"/>
+<polyline class="ck" points="809,2240 812,2244 817,2236"/>
+<text class="title" x="74" y="2249">Enterprise Integration</text>
+<text class="sub" x="74" y="2271">
+<tspan x="74" dy="0">· Multi-tenant architecture</tspan>
+<tspan x="74" dy="19">· SSO &amp; identity management</tspan>
+<tspan x="74" dy="19">· Data privacy (GDPR, SOC2) · Audit</tspan>
+<tspan x="74" dy="19">· API gateway · Cost allocation</tspan>
+</text></g>
+
+<!-- Arrow -->
+<line x1="850" y1="2365" x2="850" y2="2385" stroke="#bbb" stroke-width="2" marker-end="url(#arr)"/>
+
+<!-- ===== GOAL ===== -->
+<g class="goal">
+<rect class="bg" x="60" y="2395" width="1580" height="90" rx="10"/>
+<text x="850" y="2430" text-anchor="middle" font-size="20" font-weight="700" fill="#e65100">AI Assistant Platform</text>
+<text x="850" y="2456" text-anchor="middle" font-size="14" fill="#795548">Knowledge-grounded QA · Reasoning steps · Context-aware synthesis · Custom style</text>
+<text x="850" y="2476" text-anchor="middle" font-size="14" fill="#795548">Multi-format tools · Image gen · Local + Cloud dual execution · Embedded deploy</text>
+</g>
+
+<!-- ============================================================ -->
+<!-- FEATURES PANELS (right side)                                 -->
+<!-- ============================================================ -->
+
+<!-- ===== Lvl1 Features ===== -->
+<rect x="1690" y="183" width="560" height="310" rx="8" fill="#f1f8e9" stroke="#c5e1a5"/>
+<rect x="1690" y="183" width="5" height="310" fill="#43a047"/>
+<text x="1720" y="210" class="fp-head" fill="#2e7d32">FEATURES YOU CAN BUILD</text>
+<g class="box" id="fp1-1" data-checked="false" onclick="toggle(this)"><rect class="cb" x="1704" y="228" width="12" height="12" rx="2"/><polyline class="ck" points="1707,234 1710,237 1714,231"/><text x="1724" y="238" class="fp-item">Simple chatbot with OpenAI API</text></g>
+<g class="box" id="fp1-2" data-checked="false" onclick="toggle(this)"><rect class="cb" x="1704" y="252" width="12" height="12" rx="2"/><polyline class="ck" points="1707,258 1710,261 1714,255"/><text x="1724" y="262" class="fp-item">Document Q&amp;A using basic RAG</text></g>
+<g class="box" id="fp1-3" data-checked="false" onclick="toggle(this)"><rect class="cb" x="1704" y="276" width="12" height="12" rx="2"/><polyline class="ck" points="1707,282 1710,285 1714,279"/><text x="1724" y="286" class="fp-item">Semantic search engine</text></g>
+<g class="box" id="fp1-4" data-checked="false" onclick="toggle(this)"><rect class="cb" x="1704" y="300" width="12" height="12" rx="2"/><polyline class="ck" points="1707,306 1710,309 1714,303"/><text x="1724" y="310" class="fp-item">Text classification via embeddings</text></g>
+<g class="box" id="fp1-5" data-checked="false" onclick="toggle(this)"><rect class="cb" x="1704" y="324" width="12" height="12" rx="2"/><polyline class="ck" points="1707,330 1710,333 1714,327"/><text x="1724" y="334" class="fp-item">Content recommendation system</text></g>
+<g class="box" id="fp1-6" data-checked="false" onclick="toggle(this)"><rect class="cb" x="1704" y="348" width="12" height="12" rx="2"/><polyline class="ck" points="1707,354 1710,357 1714,351"/><text x="1724" y="358" class="fp-item">Local offline chatbot (Llama 3)</text></g>
+<g class="box" id="fp1-7" data-checked="false" onclick="toggle(this)"><rect class="cb" x="1704" y="372" width="12" height="12" rx="2"/><polyline class="ck" points="1707,378 1710,381 1714,375"/><text x="1724" y="382" class="fp-item">Multi-step prompt chain workflows</text></g>
+<g class="box" id="fp1-8" data-checked="false" onclick="toggle(this)"><rect class="cb" x="1704" y="396" width="12" height="12" rx="2"/><polyline class="ck" points="1707,402 1710,405 1714,399"/><text x="1724" y="406" class="fp-item">Vector-powered knowledge base</text></g>
+<g class="box" id="fp1-9" data-checked="false" onclick="toggle(this)"><rect class="cb" x="1704" y="420" width="12" height="12" rx="2"/><polyline class="ck" points="1707,426 1710,429 1714,423"/><text x="1724" y="430" class="fp-item">Embedding visualization dashboard</text></g>
+<g class="box" id="fp1-10" data-checked="false" onclick="toggle(this)"><rect class="cb" x="1704" y="444" width="12" height="12" rx="2"/><polyline class="ck" points="1707,450 1710,453 1714,447"/><text x="1724" y="454" class="fp-item">Batch text processing pipeline</text></g>
+<g class="box" id="fp1-11" data-checked="false" onclick="toggle(this)"><rect class="cb" x="1704" y="468" width="12" height="12" rx="2"/><polyline class="ck" points="1707,474 1710,477 1714,471"/><text x="1724" y="478" class="fp-item">HuggingFace model comparison tool</text></g>
+
+<!-- ===== Lvl2 Features ===== -->
+<rect x="1690" y="535" width="560" height="480" rx="8" fill="#e8f0fe" stroke="#90caf9"/>
+<rect x="1690" y="535" width="5" height="480" fill="#1e88e5"/>
+<text x="1720" y="562" class="fp-head" fill="#1565c0">FEATURES YOU CAN BUILD</text>
+
+<text x="1720" y="588" class="fp-group">Agent &amp; RAG</text>
+<g class="box" id="fp2-1" data-checked="false" onclick="toggle(this)"><rect class="cb" x="1704" y="602" width="12" height="12" rx="2"/><polyline class="ck" points="1707,608 1710,611 1714,605"/><text x="1724" y="612" class="fp-item">Production chat assistant with tools</text></g>
+<g class="box" id="fp2-2" data-checked="false" onclick="toggle(this)"><rect class="cb" x="1704" y="626" width="12" height="12" rx="2"/><polyline class="ck" points="1707,632 1710,635 1714,629"/><text x="1724" y="636" class="fp-item">MCP-integrated AI agent</text></g>
+<g class="box" id="fp2-3" data-checked="false" onclick="toggle(this)"><rect class="cb" x="1704" y="650" width="12" height="12" rx="2"/><polyline class="ck" points="1707,656 1710,659 1714,653"/><text x="1724" y="660" class="fp-item">Knowledge-grounded QA + citations</text></g>
+<g class="box" id="fp2-4" data-checked="false" onclick="toggle(this)"><rect class="cb" x="1704" y="674" width="12" height="12" rx="2"/><polyline class="ck" points="1707,680 1710,683 1714,677"/><text x="1724" y="684" class="fp-item">Stateful conversation with memory</text></g>
+
+<text x="1720" y="712" class="fp-group">Quality &amp; Safety</text>
+<g class="box" id="fp2-5" data-checked="false" onclick="toggle(this)"><rect class="cb" x="1704" y="726" width="12" height="12" rx="2"/><polyline class="ck" points="1707,732 1710,735 1714,729"/><text x="1724" y="736" class="fp-item">AI with visible reasoning steps</text></g>
+<g class="box" id="fp2-6" data-checked="false" onclick="toggle(this)"><rect class="cb" x="1704" y="750" width="12" height="12" rx="2"/><polyline class="ck" points="1707,756 1710,759 1714,753"/><text x="1724" y="760" class="fp-item">Guardrailed enterprise chatbot</text></g>
+<g class="box" id="fp2-7" data-checked="false" onclick="toggle(this)"><rect class="cb" x="1704" y="774" width="12" height="12" rx="2"/><polyline class="ck" points="1707,780 1710,783 1714,777"/><text x="1724" y="784" class="fp-item">"I don't know" aware responses</text></g>
+<g class="box" id="fp2-8" data-checked="false" onclick="toggle(this)"><rect class="cb" x="1704" y="798" width="12" height="12" rx="2"/><polyline class="ck" points="1707,804 1710,807 1714,801"/><text x="1724" y="808" class="fp-item">Custom style &amp; structure output</text></g>
+
+<text x="1720" y="836" class="fp-group">Infrastructure</text>
+<g class="box" id="fp2-9" data-checked="false" onclick="toggle(this)"><rect class="cb" x="1704" y="850" width="12" height="12" rx="2"/><polyline class="ck" points="1707,856 1710,859 1714,853"/><text x="1724" y="860" class="fp-item">Multi-format document processor</text></g>
+<g class="box" id="fp2-10" data-checked="false" onclick="toggle(this)"><rect class="cb" x="1704" y="874" width="12" height="12" rx="2"/><polyline class="ck" points="1707,880 1710,883 1714,877"/><text x="1724" y="884" class="fp-item">Cost-optimized multi-model router</text></g>
+<g class="box" id="fp2-11" data-checked="false" onclick="toggle(this)"><rect class="cb" x="1704" y="898" width="12" height="12" rx="2"/><polyline class="ck" points="1707,904 1710,907 1714,901"/><text x="1724" y="908" class="fp-item">Cloud API-backed AI service</text></g>
+<g class="box" id="fp2-12" data-checked="false" onclick="toggle(this)"><rect class="cb" x="1704" y="922" width="12" height="12" rx="2"/><polyline class="ck" points="1707,928 1710,931 1714,925"/><text x="1724" y="932" class="fp-item">Edge-optimized local inference</text></g>
+<g class="box" id="fp2-13" data-checked="false" onclick="toggle(this)"><rect class="cb" x="1704" y="946" width="12" height="12" rx="2"/><polyline class="ck" points="1707,952 1710,955 1714,949"/><text x="1724" y="956" class="fp-item">Image generation &amp; understanding</text></g>
+<g class="box" id="fp2-14" data-checked="false" onclick="toggle(this)"><rect class="cb" x="1704" y="970" width="12" height="12" rx="2"/><polyline class="ck" points="1707,976 1710,979 1714,973"/><text x="1724" y="980" class="fp-item">Offline-capable AI (no cloud needed)</text></g>
+<g class="box" id="fp2-15" data-checked="false" onclick="toggle(this)"><rect class="cb" x="1704" y="994" width="12" height="12" rx="2"/><polyline class="ck" points="1707,1000 1710,1003 1714,997"/><text x="1724" y="1004" class="fp-item">Token-budget-aware assistant</text></g>
+
+<!-- ===== Lvl3 Features ===== -->
+<rect x="1690" y="1552" width="560" height="385" rx="8" fill="#f3e5f5" stroke="#ce93d8"/>
+<rect x="1690" y="1552" width="5" height="385" fill="#8e24aa"/>
+<text x="1720" y="1579" class="fp-head" fill="#6a1b9a">FEATURES YOU CAN BUILD</text>
+
+<text x="1720" y="1605" class="fp-group">Advanced AI</text>
+<g class="box" id="fp3-1" data-checked="false" onclick="toggle(this)"><rect class="cb" x="1704" y="1619" width="12" height="12" rx="2"/><polyline class="ck" points="1707,1625 1710,1628 1714,1622"/><text x="1724" y="1629" class="fp-item">Autonomous multi-agent system</text></g>
+<g class="box" id="fp3-2" data-checked="false" onclick="toggle(this)"><rect class="cb" x="1704" y="1643" width="12" height="12" rx="2"/><polyline class="ck" points="1707,1649 1710,1652 1714,1646"/><text x="1724" y="1653" class="fp-item">Self-correcting AI pipeline</text></g>
+<g class="box" id="fp3-3" data-checked="false" onclick="toggle(this)"><rect class="cb" x="1704" y="1667" width="12" height="12" rx="2"/><polyline class="ck" points="1707,1673 1710,1676 1714,1670"/><text x="1724" y="1677" class="fp-item">Domain copilot + human oversight</text></g>
+<g class="box" id="fp3-4" data-checked="false" onclick="toggle(this)"><rect class="cb" x="1704" y="1691" width="12" height="12" rx="2"/><polyline class="ck" points="1707,1697 1710,1700 1714,1694"/><text x="1724" y="1701" class="fp-item">Design-generating AI from knowledge</text></g>
+<g class="box" id="fp3-5" data-checked="false" onclick="toggle(this)"><rect class="cb" x="1704" y="1715" width="12" height="12" rx="2"/><polyline class="ck" points="1707,1721 1710,1724 1714,1718"/><text x="1724" y="1725" class="fp-item">Fine-tuned domain specialist model</text></g>
+
+<text x="1720" y="1755" class="fp-group">Production Scale</text>
+<g class="box" id="fp3-6" data-checked="false" onclick="toggle(this)"><rect class="cb" x="1704" y="1769" width="12" height="12" rx="2"/><polyline class="ck" points="1707,1775 1710,1778 1714,1772"/><text x="1724" y="1779" class="fp-item">Containerized AI microservice (K8s)</text></g>
+<g class="box" id="fp3-7" data-checked="false" onclick="toggle(this)"><rect class="cb" x="1704" y="1793" width="12" height="12" rx="2"/><polyline class="ck" points="1707,1799 1710,1802 1714,1796"/><text x="1724" y="1803" class="fp-item">Low-latency streaming assistant</text></g>
+<g class="box" id="fp3-8" data-checked="false" onclick="toggle(this)"><rect class="cb" x="1704" y="1817" width="12" height="12" rx="2"/><polyline class="ck" points="1707,1823 1710,1826 1714,1820"/><text x="1724" y="1827" class="fp-item">Enterprise multi-tenant AI platform</text></g>
+<g class="box" id="fp3-9" data-checked="false" onclick="toggle(this)"><rect class="cb" x="1704" y="1841" width="12" height="12" rx="2"/><polyline class="ck" points="1707,1847 1710,1850 1714,1844"/><text x="1724" y="1851" class="fp-item">Robot / autonomous machine AI</text></g>
+<g class="box" id="fp3-10" data-checked="false" onclick="toggle(this)"><rect class="cb" x="1704" y="1865" width="12" height="12" rx="2"/><polyline class="ck" points="1707,1871 1710,1874 1714,1868"/><text x="1724" y="1875" class="fp-item">Edge-cloud hybrid intelligence</text></g>
+<g class="box" id="fp3-11" data-checked="false" onclick="toggle(this)"><rect class="cb" x="1704" y="1889" width="12" height="12" rx="2"/><polyline class="ck" points="1707,1895 1710,1898 1714,1892"/><text x="1724" y="1899" class="fp-item">Complex knowledge synthesis &amp; Q&amp;A</text></g>
+<g class="box" id="fp3-12" data-checked="false" onclick="toggle(this)"><rect class="cb" x="1704" y="1913" width="12" height="12" rx="2"/><polyline class="ck" points="1707,1919 1710,1922 1714,1916"/><text x="1724" y="1923" class="fp-item">Full AIOps observability platform</text></g>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script type="text/javascript"><![CDATA[
+function toggle(el){
+  var c=el.getAttribute('data-checked')==='true';
+  el.setAttribute('data-checked',c?'false':'true');
+  save();
+}
+function save(){
+  try{
+    var s={};
+    var boxes=document.querySelectorAll('[data-checked]');
+    for(var i=0;i<boxes.length;i++){
+      s[boxes[i].id]=boxes[i].getAttribute('data-checked');
+    }
+    localStorage.setItem('ai-roadmap-checks',JSON.stringify(s));
+  }catch(e){}
+}
+(function(){
+  try{
+    var s=JSON.parse(localStorage.getItem('ai-roadmap-checks')||'{}');
+    for(var id in s){
+      var el=document.getElementById(id);
+      if(el)el.setAttribute('data-checked',s[id]);
+    }
+  }catch(e){}
+})();
+]]></script>
+</svg>

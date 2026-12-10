@@ -101,6 +101,7 @@ The steps in this section:
 7. Update and delete.
 8. Query and fetch.
 9. Filter with metadata.
+10. Run an end-to-end semantic search (OpenAI + Pinecone).
 
 ### 1.1 Installing and getting an API key
 
@@ -542,13 +543,310 @@ Notes:
 - A record without the field does not match a comparison on it.
 - `fetch()` does not take a filter. To list records by metadata without a vector, use `query()` with a filter, or the newer fetch-by-metadata call if your SDK version has it.
 
+# 2. End-to-end semantic search (OpenAI + Pinecone)
+
+This section puts the pieces together in one example: load documents, embed them, store them, and search them by meaning.
+
+![Workflow with Pinecone: documents are batched, embedded by OpenAI, and upserted into Pinecone; the application embeds its query text and sends a query to Pinecone, which returns the nearest matches](../images/vector-database-flow-pinecone.svg)
+
+**Who does what**
+
+| Tool | Job |
+|---|---|
+| **OpenAI** (`text-embedding-3-small`) | Turns text into vectors. It embeds **both** the documents (step 2) and the search query (step 5). |
+| **Pinecone** | Stores the vectors with their ids and metadata (steps 3 and 4) and finds the nearest ones (step 5). It does **not** create the embeddings here. |
+
+Both sides must use the **same embedding model**, otherwise the query vector and the stored vectors are not comparable.
+
+**Arrows in the diagram (API calls)**
+
+| Arrow | Call |
+|---|---|
+| Documents → Embeddings Model | create batches (`np.array_split`) |
+| Embeddings Model → Embeddings | `client.embeddings.create` |
+| Embeddings → Vector Database | `index.upsert` |
+| Application → Embeddings Model | the query text is embedded with the same call |
+| Application → Vector Database | `index.query` |
+| Vector Database → Application | `results.matches` |
+
+#### The example
+
+It assumes a dataframe `df` with the columns `id`, `text` and `title` (for example the SQuAD dataset).
+
+```python
+import os
+import numpy as np
+import pandas as pd
+from uuid import uuid4
+from openai import OpenAI
+from pinecone import Pinecone, ServerlessSpec
+
+# ---------------------------------------------------------------
+# Step 1: connect to OpenAI
+# ---------------------------------------------------------------
+client = OpenAI(api_key=os.environ["OPENAI_API_KEY"])      # or OpenAI() to use the env var
+
+# ---------------------------------------------------------------
+# Step 2: use OpenAI to create the embeddings for the database
+# ---------------------------------------------------------------
+df = pd.read_csv("squad_dataset.csv")      # columns: id, text, title
+batch_limit = 100                          # records per batch
+
+upsert_batches = []                        # one entry per batch, used in step 4
+
+# Create batches with numpy: split the dataframe into pieces of about 100 rows
+for batch in np.array_split(df, len(df) / batch_limit):
+    # Metadata: facts stored next to the vector. NOT sent to OpenAI.
+    metadatas = [{"text_id": row['id'], "text": row['text'], "title": row['title']}
+                 for _, row in batch.iterrows()]
+
+    # The texts: the ONLY thing sent to the OpenAI embedding model
+    texts = batch['text'].tolist()
+
+    # Ids: one unique id per record. NOT sent to OpenAI.
+    ids = [str(uuid4()) for _ in range(len(texts))]
+
+    # Embed the texts (one API call per batch)
+    response = client.embeddings.create(input=texts, model="text-embedding-3-small")
+    embeds = [np.array(x.embedding) for x in response.data]
+
+    # Join ids, vectors and metadata, one tuple per record
+    upsert_batches.append(list(zip(ids, embeds, metadatas)))
+
+# ---------------------------------------------------------------
+# Step 3: connect to Pinecone, create the index, get the index
+# ---------------------------------------------------------------
+pc = Pinecone(api_key=os.environ["PINECONE_API_KEY"])
+
+index_name = "squad-index"
+if not pc.has_index(index_name):
+    pc.create_index(
+        name=index_name,
+        dimension=1536,                    # text-embedding-3-small
+        metric="cosine",
+        spec=ServerlessSpec(cloud="aws", region="us-east-1"),
+    )
+
+index = pc.Index(index_name)               # handle used for upsert and query
+
+# ---------------------------------------------------------------
+# Step 4: add the embeds from step 2 to the Pinecone index
+# ---------------------------------------------------------------
+for embeds_with_ids in upsert_batches:
+    index.upsert(vectors=embeds_with_ids, namespace="squad_dataset")
+
+# ---------------------------------------------------------------
+# Step 5: use Pinecone query to run the similarity search
+# ---------------------------------------------------------------
+question = "Which university did Beyonce attend?"
+
+# Embed the query with the SAME OpenAI model used in step 2
+query_vec = client.embeddings.create(
+    input=[question], model="text-embedding-3-small"
+).data[0].embedding
+
+results = index.query(
+    vector=query_vec,
+    top_k=3,                               # number of matches to return
+    namespace="squad_dataset",             # same namespace as the upsert
+    include_metadata=True,                 # needed to get the text back
+)
+
+for match in results.matches:
+    print(f"{match.score:.3f} | {match.metadata['title']} | {match.metadata['text']}")
+```
+
+**Notes on step 2**
+
+- **Batches with numpy.** `np.array_split(df, n)` cuts the dataframe into `n` nearly equal pieces. With `n = len(df) / batch_limit`, each piece has about 100 rows, so one OpenAI call and one Pinecone upsert handle about 100 records. Two cautions: numpy rounds `n` **down** to a whole number, so batches can be a little over 100 (250 rows gives 2 batches of 125), and a dataframe with fewer than 100 rows gives `n = 0`, which raises an error. For a strict limit use `math.ceil(len(df) / batch_limit)`.
+- **Each record is built from four parts.** `texts` (the text), `ids` (a unique id per text), `metadatas` (a dictionary per text), and `embeds` (one vector per text). `zip(ids, embeds, metadatas)` joins them, in order, into one `(id, vector, metadata)` tuple per record. The lists must have the same length and order.
+- **Only the text goes to OpenAI.** The embedding model receives `texts` and nothing else. The ids and the metadata are never embedded. They are attached to the vector only when it is stored in Pinecone. This is why the metadata can hold anything useful for display or filtering without changing the vector.
+- **The text is also kept in the metadata** (`"text"`), because Pinecone has no separate document field (see 1.6). Without it, a match would give you an id and a score but not the text to show.
+
+**Notes on the other steps**
+
+- Step 3 is the same index creation as 1.3. The `dimension` (1536) must match the embedding model.
+- Step 4 is the `upsert()` of 1.6, here with the tuple form `(id, values, metadata)`. Because ids are random UUIDs, running the script twice adds every record again instead of replacing it. Use stable ids (such as the dataset `id`) if the script will be re-run.
+- Step 5 embeds the query with OpenAI, then sends the vector to Pinecone. Reading `score` and `metadata` is explained in 1.8.
+- Writes are eventually consistent (see 1.6), so a query run right after step 4 may miss the newest records for a moment.
+
 ---
 
-## 2. Pinecone compared with Chroma
+# 3. Building RAG with OpenAI and Pinecone
+
+**RAG (retrieval-augmented generation)** lets a language model answer using **your own data**. A model such as GPT only knows what it learned in training. It does not know your documents and can invent answers. With RAG, the application first **retrieves** the most relevant pieces of your data from a vector database, then **adds** them to the prompt, and the model **generates** the answer from that text.
+
+Why use it:
+
+- The answer is based on your documents, so it is more accurate and can be traced to a source (title, URL).
+- Data can be updated by upserting new records. No model training is needed.
+- Only a few relevant pieces go into the prompt, which keeps it short and cheap.
+
+RAG is the semantic search of section 2 plus one more step: the search results are given to an LLM.
+
+![RAG workflow: documents are embedded and upserted into Pinecone; the application embeds the user query and queries Pinecone; the most similar documents are combined with the user query into a prompt; the LLM returns the answer to the application](../images/vector-database-rag-flow.svg)
+
+**How it works**
+
+| Step | What happens | Call |
+|---|---|---|
+| 1. Ingest (done once, and again when data changes) | Documents are cut into batches, embedded by OpenAI, and upserted into Pinecone with their metadata. This is steps 1 to 4 of section 2 as one step. | `client.embeddings.create`, `index.upsert` |
+| 2. Retrieve | The user query is embedded with the **same** model. Pinecone returns the most similar documents. | `client.embeddings.create`, `index.query` |
+| 3. Augment | The query and the retrieved texts are put together in one prompt. | plain Python (f-string) |
+| 4. Generate | The LLM reads the prompt and writes the answer. The application shows it to the user. | `client.chat.completions.create` |
+
+Who does what: **OpenAI** embeds the documents and the query, and also generates the answer. **Pinecone** only stores the vectors and returns the nearest ones. Steps 1 and 2 are the two halves of the example in section 2. Step 3 (augment and generate) is new.
+
+#### Step 1: Ingest
+
+Assumes a dataframe `youtube_df` with the columns `id`, `text`, `title`, `url` and `published` (transcript chunks of YouTube videos). Keys come from environment variables, never from the code.
+
+```python
+import os
+import numpy as np
+import pandas as pd
+from uuid import uuid4
+from openai import OpenAI
+from pinecone import Pinecone, ServerlessSpec
+
+client = OpenAI(api_key=os.environ["OPENAI_API_KEY"])
+
+# Initialize the Pinecone client and get the index (create it on the first run)
+pc = Pinecone(api_key=os.environ["PINECONE_API_KEY"])
+index_name = "pinecone-datacamp"
+if not pc.has_index(index_name):
+    pc.create_index(
+        name=index_name,
+        dimension=1536,                    # text-embedding-3-small
+        metric="cosine",
+        spec=ServerlessSpec(cloud="aws", region="us-east-1"),
+    )
+index = pc.Index(index_name)
+
+batch_limit = 100
+
+for batch in np.array_split(youtube_df, len(youtube_df) / batch_limit):
+    # Extract the metadata from each row. NOT sent to OpenAI.
+    metadatas = [{
+        "text_id": row['id'],
+        "text": row['text'],               # kept so retrieval can return the text
+        "title": row['title'],
+        "url": row['url'],
+        "published": str(row['published']),  # metadata must be string, number, boolean or list of strings
+    } for _, row in batch.iterrows()]
+
+    # Only the texts are sent to the embedding model
+    texts = batch['text'].tolist()
+
+    ids = [str(uuid4()) for _ in range(len(texts))]
+
+    # Encode texts using OpenAI
+    response = client.embeddings.create(input=texts, model="text-embedding-3-small")
+    embeds = [np.array(x.embedding) for x in response.data]
+
+    # Upsert vectors to the correct namespace
+    index.upsert(vectors=zip(ids, embeds, metadatas), namespace="youtube_rag_dataset")
+
+print(index.describe_index_stats())
+```
+
+Notes:
+
+- This is the same batching, embedding and upsert as section 2. See its notes on `np.array_split`, on why only the text goes to OpenAI, and on random ids.
+- The `metadata` here carries `title` and `url` as well as `text`. They are not used for the search. They are returned with each match so the answer can cite its **sources**.
+- `describe_index_stats()` at the end shows the record count per namespace. Because writes are eventually consistent, it can be a few seconds behind.
+
+#### Step 2: Build the retrieval function
+
+```python
+# Retrieve the documents most similar to a query
+def retrieve(query, top_k, namespace, emb_model):
+    # Encode the input query using OpenAI (same model as the ingest step)
+    query_response = client.embeddings.create(
+        input=query,
+        model=emb_model,
+    )
+    query_emb = query_response.data[0].embedding
+
+    # Query the index using the query embedding
+    docs = index.query(vector=query_emb, top_k=top_k, namespace=namespace, include_metadata=True)
+
+    retrieved_docs = []
+    sources = []
+    for doc in docs['matches']:
+        retrieved_docs.append(doc['metadata']['text'])
+        sources.append((doc['metadata']['title'], doc['metadata']['url']))
+
+    return retrieved_docs, sources
+
+
+documents, sources = retrieve(
+    query="How to build next-level Q&A with OpenAI",
+    top_k=3,
+    namespace="youtube_rag_dataset",
+    emb_model="text-embedding-3-small",
+)
+print(documents)
+print(sources)
+```
+
+Notes:
+
+- `index.query()` takes the **query vector** (`query_emb`), not the model name. Passing `emb_model` as `vector` is a mistake that fails with an error.
+- `include_metadata=True` is required. Without it the matches have no `text`, `title` or `url`.
+- `retrieved_docs` holds the texts for the prompt. `sources` holds `(title, url)` pairs to show the user.
+- `namespace` must be the one used in the upsert.
+
+#### Step 3: Augment the prompt and generate the answer
+
+This step completes RAG. The retrieved texts are placed in the prompt with the user query, then the chat model answers.
+
+```python
+def answer(query, top_k=3, chat_model="gpt-4o-mini"):    # any OpenAI chat model
+    documents, sources = retrieve(
+        query=query,
+        top_k=top_k,
+        namespace="youtube_rag_dataset",
+        emb_model="text-embedding-3-small",
+    )
+
+    # Augment: prompt = instructions + similar docs + user query
+    context = "\n\n".join(documents)
+    prompt = (
+        "Answer the question using only the context below. "
+        "If the context does not contain the answer, say you do not know.\n\n"
+        f"Context:\n{context}\n\n"
+        f"Question: {query}"
+    )
+
+    # Generate
+    response = client.chat.completions.create(
+        model=chat_model,
+        messages=[{"role": "user", "content": prompt}],
+    )
+    return response.choices[0].message.content, sources
+
+
+text, sources = answer("How to build next-level Q&A with OpenAI")
+print(text)
+for title, url in sources:
+    print("-", title, url)
+```
+
+Notes:
+
+- The instruction "use only the context" keeps the model on your data. It reduces, but does not remove, wrong answers.
+- Retrieval quality limits answer quality. If the right text is not in the top `top_k` matches, the model cannot use it. Tune the chunk size and `top_k` first.
+- Many chunks make a long prompt. Stay within the model's context window and keep `top_k` small.
+- The embedding model for the query must be the one used to ingest. The chat model can be any model.
+
+---
+
+## 4. Pinecone compared with Chroma
 
 Both store vectors with metadata and return the nearest ones. Chroma is a library or small server that you run yourself. Pinecone is a fully managed cloud service.
 
-### 2.1 Terms
+### 4.1 Terms
 
 | Idea | Chroma | Pinecone |
 |---|---|---|
@@ -561,7 +859,7 @@ Both store vectors with metadata and return the nearest ones. Chroma is a librar
 | Id type | string | string |
 | Similarity in result | `distances` (smaller is closer) | `score` (for cosine, larger is closer) |
 
-### 2.2 Feature comparison
+### 4.2 Feature comparison
 
 | Topic | Chroma | Pinecone |
 |---|---|---|
@@ -585,7 +883,7 @@ Both store vectors with metadata and return the nearest ones. Chroma is a librar
 | Works offline | Yes | No |
 | Learning curve | Low | Low to medium (accounts, index specs, eventual consistency) |
 
-### 2.3 Task and API side by side
+### 4.3 Task and API side by side
 
 | Task | Chroma | Pinecone |
 |---|---|---|
@@ -637,7 +935,7 @@ results = index.query(vector=embed(["music"])[0], top_k=3, namespace="shop",
 print([m.metadata["text"] for m in results.matches])
 ```
 
-### 2.4 When to choose which
+### 4.4 When to choose which
 
 - **Chroma:** prototypes, notebooks, learning RAG, small apps, offline work, or when data must stay on your machine. Text goes in, similar text comes out, with no account.
 - **Pinecone:** production services that need no database operations, data that grows large, many tenants (namespaces), and uptime handled for you. You accept a cloud dependency, an API key, and usage cost.
